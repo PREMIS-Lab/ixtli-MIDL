@@ -28,3 +28,4 @@ paper/
 
 # Tables written by article/tables/make_tables.py (the figures are PDFs, ignored above).
 article/**/*.tex
+!docs/assets/*.png

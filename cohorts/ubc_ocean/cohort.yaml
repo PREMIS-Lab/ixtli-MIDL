@@ -1,0 +1,35 @@
+# UBC-OCEAN ovarian carcinoma subtypes: HGSC (0), LGSC (1), EC (2), CC (3), MC (4).
+#
+# Images of the UBC-OCEAN challenge (whole slides and tissue microarrays, stored as PNG).
+# splits/ holds ten folds of the 497 images with tile coordinates, in which every image is in
+# the test partition once. labels.csv is written from the challenge's train.csv with the class
+# order above (see docs/data.md); it is not distributed here. Features are CONCH v1.5 (768-d)
+# on the 256 px tiles of each image's level 0, one .h5 per image with the features and the
+# coordinates, whose attribute level_dim is the image's level-0 size. The thumbnail is the
+# challenge's thumbnail when it exists, else the full image.
+name: ubc_ocean
+classes: [HGSC, LGSC, EC, CC, MC]
+labels: ${IXTLI_DATA}/ubc_ocean/labels.csv
+splits: splits
+folds: 10
+features:
+  path: ${IXTLI_DATA}/ubc_ocean/features_conch_v15/{slide_id}.h5
+  key: features
+  dim: 768
+slides:
+  thumbnail: ${IXTLI_DATA}/ubc_ocean/train_thumbnails/{slide_id}_thumbnail.png
+  image: ${IXTLI_DATA}/ubc_ocean/train_images/{slide_id}.png
+baseline:                 # CLAM-SB recipe for subtyping
+  lr: 2.0e-4
+  inst_loss: svm
+  subtyping: true
+competitors:              # inputs of the competitor methods (README, "Competitors")
+  features_10x: ${IXTLI_DATA}/ubc_ocean/features_conch_v15_10x/{slide_id}.h5
+  features_5x: ${IXTLI_DATA}/ubc_ocean/features_conch_v15_5x/{slide_id}.h5
+  images_1.25x: ${IXTLI_DATA}/ubc_ocean/images_1.25x/{slide_id}.h5
+  tiles_20x: ${IXTLI_DATA}/ubc_ocean/tiles_20x_224_jpeg/{slide_id}.h5
+  features_ctranspath: ${IXTLI_DATA}/ubc_ocean/features_ctranspath_20x/{slide_id}.h5
+  hdmil:
+    mask_ratio: 0.6
+    subtyping: true
+    k_sample: 8

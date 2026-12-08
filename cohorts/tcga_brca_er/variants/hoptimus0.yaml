@@ -1,0 +1,15 @@
+# tcga_brca_er with hoptimus0: a variant of ../cohort.yaml for the runs of the paper
+# that use other features or another baseline recipe (see the README).
+name: tcga_brca_er_hoptimus0
+classes: [ER-, ER+]
+labels: ../labels.csv
+splits: ../splits
+features:
+  path: ${IXTLI_DATA}/tcga_brca/features_hoptimus0/{slide_id}.h5
+  dim: 1536
+slides:
+  wsi: ${IXTLI_DATA}/tcga_brca/slides/{slide_id}.svs
+baseline:
+  lr: 1.0e-4
+  inst_loss: ce
+  subtyping: false

@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Site-specific cohort files (absolute paths to local data).
+cohorts/local/
+
+# Outputs of a run live under the output root, never in the repository.
+logs/
+*.pt
+*.npz
+*.png
+*.pdf
+slurm-*.out
+
+# Site builds and site-specific registries.
+site/build/
+site/local.yaml
+
+# The paper (LaTeX) lives in its own repository, checked out here as paper/; the scripts that
+# write its figures and tables are under article/.
+paper/
+
+# Tables written by article/tables/make_tables.py (the figures are PDFs, ignored above).
+article/**/*.tex

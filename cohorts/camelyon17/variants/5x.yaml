@@ -1,0 +1,15 @@
+# camelyon17 with 5x: a variant of ../cohort.yaml for the runs of the paper
+# that use other features or another baseline recipe (see the README).
+name: camelyon17_5x
+classes: [negative, metastasis]
+labels: ../labels.csv
+splits: ../splits
+features:
+  path: ${IXTLI_DATA}/camelyon17/features_conch_v15_5x/{slide_id}.h5
+  dim: 768
+slides:
+  wsi: ${IXTLI_DATA}/camelyon17/slides/{slide_id}.tif
+baseline:
+  lr: 1.0e-4
+  inst_loss: ce
+  subtyping: false

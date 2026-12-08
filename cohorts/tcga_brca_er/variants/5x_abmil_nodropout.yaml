@@ -1,0 +1,17 @@
+# tcga_brca_er with 5x abmil nodropout: a variant of ../cohort.yaml for the runs of the paper
+# that use other features or another baseline recipe (see the README).
+name: tcga_brca_er_5x
+classes: [ER-, ER+]
+labels: ../labels.csv
+splits: ../splits
+features:
+  path: ${IXTLI_DATA}/tcga_brca/features_conch_v15_5x/{slide_id}.h5
+  dim: 768
+slides:
+  wsi: ${IXTLI_DATA}/tcga_brca/slides/{slide_id}.svs
+baseline:
+  lr: 1.0e-4
+  inst_loss: ce
+  subtyping: false
+  bag_weight: 1.0          # no instance loss: ABMIL with gated attention
+  dropout: 0.0             # no dropout: the head of ixtli

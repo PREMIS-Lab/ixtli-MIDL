@@ -1,0 +1,15 @@
+# camelyon17 with hoptimus0: a variant of ../cohort.yaml for the runs of the paper
+# that use other features or another baseline recipe (see the README).
+name: camelyon17_hoptimus0
+classes: [negative, metastasis]
+labels: ../labels.csv
+splits: ../splits
+features:
+  path: ${IXTLI_DATA}/camelyon17/features_hoptimus0/{slide_id}.h5
+  dim: 1536
+slides:
+  wsi: ${IXTLI_DATA}/camelyon17/slides/{slide_id}.tif
+baseline:
+  lr: 1.0e-4
+  inst_loss: ce
+  subtyping: false

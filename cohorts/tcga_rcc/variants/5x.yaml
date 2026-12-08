@@ -1,0 +1,18 @@
+# tcga_rcc with 5x: a variant of ../cohort.yaml for the runs of the paper
+# that use other features or another baseline recipe (see the README).
+name: tcga_rcc_5x
+classes: [KIRC, KIRP, KICH]
+labels: ../labels.csv
+splits: ../splits
+features:
+  path: ${IXTLI_DATA}/tcga_rcc/features_conch_v15_5x/{slide_id}.h5
+  dim: 768
+slides:
+  wsi: ${IXTLI_DATA}/tcga_rcc/slides/{slide_id}.svs
+baseline:
+  lr: 2.0e-4
+  inst_loss: svm
+  subtyping: true
+exclude:
+  - TCGA-5P-A9KA-01Z-00-DX1.6F4914E0-AB5D-4D5F-8BF6-FB862AA63A87
+  - TCGA-5P-A9KC-01Z-00-DX1.F3D67C35-111C-4EE6-A5F7-05CF8D01E783

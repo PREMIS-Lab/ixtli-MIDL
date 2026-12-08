@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ixtli-experiments"
+version = "0.1.0"
+description = "The experiments of the Ixtli paper (MIDL 2027) on top of the ixtli library: competitor methods, evaluation protocol, baselines on every tile, cost, statistics, figures and tables."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Dagoberto Pulido-Arias" },
+]
+dependencies = [
+    # the library, pinned to a commit of its repository until a tagged release is published
+    "ixtli @ git+https://github.com/PREMIS-Lab/ixtli.git@a861156a5cf8d511b3b8bcd35506e98ce366cbdf",
+    "h5py>=3.15.1",
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.1",
+    "pandas>=3.0.0",
+    "pillow>=12.1.0",
+    "pyyaml>=6.0.3",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.17.0",
+    "torch>=2.10.0",
+    "torchvision>=0.25.0",
+    "tqdm>=4.67.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "seaborn>=0.13",
+]
+
+[project.scripts]
+ixtli-evaluate = "ixtli_experiments.evaluate.degradation:main"
+ixtli-localisation = "ixtli_experiments.evaluate.localisation:main"
+ixtli-train-clam = "ixtli_experiments.train.clam:main"
+ixtli-zoommil = "ixtli_experiments.competitors.zoommil:main"
+ixtli-hdmil = "ixtli_experiments.competitors.hdmil:main"
+ixtli-plot-degradation = "ixtli_experiments.plots.degradation:main"
+ixtli-plot-training = "ixtli_experiments.plots.training:main"
+ixtli-site = "ixtli_experiments.plots.site:main"
+
+[tool.hatch.metadata]
+allow-direct-references = true   # the library is pinned to a commit of its repository
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ixtli_experiments"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

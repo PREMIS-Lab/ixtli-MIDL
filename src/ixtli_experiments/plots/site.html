@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#252a34;--txt:#e6e9ef;--dim:#9aa3b2;--acc:#6aa9ff;--warn:#ffb454;--ixtli:#ff6b8a}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+header{padding:11px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header .grow{flex:1;min-width:220px}
+h1{margin:0;font-size:18px;font-weight:600}
+header p{margin:4px 0 0;color:var(--dim);font-size:12px}
+header a{color:var(--acc)}
+/* The plotting area keeps a fixed aspect ratio (ASPECT in the script); the model diagram
+   opens at the end of the page, under the controls. */
+#body{flex:none;display:flex;min-height:520px}
+#main{flex:1;min-width:0;display:flex;flex-direction:column}
+#common{flex:none;padding:9px 24px 0 62px;font-size:13px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#common:empty{display:none}
+#plot{flex:none}
+#panel{width:clamp(380px,42vw,640px);flex:none;align-self:flex-start;position:sticky;top:0;height:max(520px, calc(100vh - 132px));border-left:1px solid var(--line);background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;min-height:0;container-type:inline-size}
+body.hidepanel #panel{display:none}
+@media (orientation: portrait){
+  #body{flex-direction:column;min-height:0}
+  #main{flex:none}
+  #diagram{margin:6px 10px 12px}
+  #common{white-space:normal;padding:9px 16px 0}
+  #plot{flex:none;width:100%}
+  #panel{width:auto;border-left:none;border-top:1px solid var(--line);position:static;height:auto;align-self:stretch}
+  #added{max-height:34vh}
+}
+.sect,#addedhdr,#tbl th{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:600}
+.sect{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sect .n{text-transform:none;letter-spacing:0;font-weight:400;font-size:11px}
+#conds{display:flex;flex-direction:column;gap:6px;margin:7px 0 9px}
+.cond{display:flex;align-items:center;gap:6px}
+.cond .cf{flex:0 0 38%;min-width:0}
+.cond .cv{flex:1;min-width:0}
+.cond .eq{color:var(--dim);flex:none}
+.hint{color:var(--dim);font-size:12px;padding:4px 0}
+.btns{display:flex;gap:8px}
+.btns button{flex:1}
+select,input[type=number]{background:#0c0e12;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:13px;width:100%}
+select:focus{outline:none;border-color:var(--acc)}
+button{background:#0c0e12;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:7px 13px;font-size:13px;cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:var(--acc);color:#0b0d11;border-color:var(--acc);font-weight:600}
+button.primary:hover:not(:disabled){opacity:.9;color:#0b0d11}
+button.small{padding:2px 8px;font-size:11px}
+#sugg{margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#0c0e12;display:flex;flex-direction:column;flex:0 1 auto;max-height:44vh;min-height:0}
+.shdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 4px 5px 10px;border-bottom:1px solid var(--line);font-size:11px;color:var(--dim);flex:none}
+.shdr span:last-child{display:flex;align-items:center;gap:4px;flex:none}
+#slist{overflow-y:auto;min-height:0}
+.sg{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border-bottom:1px solid #1c2029;font-size:12px;line-height:1.35}
+.sg:last-child{border-bottom:none}
+.sg .sx{flex:1;min-width:0}
+.sg .num{flex:none;text-align:right}
+.plus{flex:none;width:26px;height:26px;padding:0;font-size:16px;line-height:1}
+.sh{position:sticky;top:0;z-index:1;background:#12151b;padding:5px 10px;border-bottom:1px solid var(--line);font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:600}
+.sgt{padding:7px 10px 2px;font-size:11px;color:var(--acc);font-weight:600}
+.sg .show{flex:none;height:26px;padding:0 9px;font-size:12px}
+.sub{color:var(--dim);font-size:11px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;margin-left:5px;padding:0 6px;border-radius:9px;border:1px solid var(--ixtli);color:var(--ixtli);font-size:10px;font-weight:600;line-height:14px;vertical-align:1px;white-space:nowrap}
+#msg{color:var(--warn);font-size:12px;margin-top:8px}
+#msg:empty{display:none}
+#addedhdr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px;flex:none;flex-wrap:wrap}
+#addedhdr span:last-child{display:flex;gap:4px;flex-wrap:wrap}
+#added{margin-top:6px;overflow-y:auto;flex:1 1 0%;min-height:90px;padding-bottom:4px}
+/* The table of plotted curves: one column per component on a wide panel, the components
+   stacked as lines in one column on a narrow one. */
+#tbl{width:100%;border-collapse:collapse;font-size:11px;line-height:1.3}
+#tbl th{text-align:left;padding:3px 3px 5px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1;vertical-align:bottom;text-transform:none;letter-spacing:.02em}
+#tbl td{padding:5px 3px;border-bottom:1px solid var(--line);vertical-align:top}
+#tbl th.num,#tbl td.num{text-align:right}
+#tbl td.ctl{width:1%;padding-left:1px;padding-right:1px}
+#tbl tr.off td:not(.ctl){opacity:.4}
+#tbl td.var{overflow-wrap:anywhere}
+#tbl .stack{display:none}
+#tbl .stack div+div{margin-top:1px}
+@container (max-width: 470px){
+  #tbl{font-size:12px;line-height:1.35}
+  #tbl .wide{display:none}
+  #tbl .stack{display:table-cell}
+  #tbl th,#tbl td{padding-left:4px;padding-right:4px}
+}
+input[type=color]{width:22px;height:20px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer;display:block}
+input[type=checkbox]{accent-color:var(--acc);width:15px;height:15px;cursor:pointer;display:block;margin:2px 0 0}
+.x{background:none;border:none;color:var(--dim);font-size:17px;padding:0 4px;cursor:pointer;flex:none;line-height:1}
+.x:hover{color:#ff6b8a}
+#controls{flex:none;border-top:1px solid var(--line);background:var(--panel);padding:11px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#foot{flex:none;height:34vh}
+.axes{display:flex;gap:11px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.axes label{display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--txt)}
+.axes input[type=number]{width:74px;padding:4px 6px}
+.axes select{width:auto;padding:4px 6px}
+#empty{color:var(--dim);font-size:13px;padding:8px 0}
+#tbl td.end{white-space:nowrap}
+#tbl td.end button{display:block}
+.eye{background:none;border:1px solid transparent;border-radius:5px;color:var(--dim);padding:1px 2px;margin:0 0 3px;line-height:0;cursor:pointer}
+.eye:hover{color:var(--acc);border-color:var(--line)}
+.eye.on{color:#0b0d11;background:var(--acc);border-color:var(--acc)}
+.eye svg{width:15px;height:15px}
+/* Model figures: a light card at the end of the page, the inference figure over the
+   training one; each figure scales to the card and scrolls sideways below its smallest width. */
+#diagram{margin:6px 24px 18px 20px}
+.dcard{background:#fff;color:#1e2330;border-radius:10px;padding:12px 14px 10px;font-size:12px;line-height:1.3}
+.dtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+.dtop .dname{font-size:13px}
+.dtop .dname span{color:#5b6170}
+.dtop .x{color:#5b6170}
+.dfighead{margin:12px 0 4px;font-size:12.5px;color:#3d4250;padding-top:8px;border-top:1px solid #e3e6eb}
+.dfighead b{color:#1e2330;font-size:13.5px}
+.dscroll{overflow:hidden;padding-bottom:4px}
+.dfig{display:block;width:100%;height:auto;margin:0 auto}
+.dnote{font-size:11.5px;color:#3d4250}
+.dnote b{color:#7a1fa2}
+</style></head><body>
+<header><div class="grow"><h1>__TITLE__</h1><p id="sub"></p><p><a href="results.html">Every experiment in a table: settings and AUROC per budget →</a></p></div>
+  <button id="tog" onclick="togglePanel()" title="hide or show the controls">hide panel</button>
+</header>
+<div id="body">
+<div id="main">
+  <div id="common"></div>
+  <div id="plot"></div>
+</div>
+<div id="panel">
+  <div class="sect"><span>Find curves</span><span class="n" id="nmatch"></span></div>
+  <div id="conds"></div>
+  <div class="btns">
+    <button id="addcond" onclick="addCond()" title="add a condition on another field">+ condition</button>
+    <button class="primary" onclick="search()" title="list the views and the curves that meet every condition">Search</button>
+  </div>
+  <div id="sugg" hidden>
+    <div class="shdr"><span id="snote"></span>
+      <span><button class="small" id="addall" onclick="addAll()" title="add every curve listed">+ all</button>
+      <button class="x" onclick="closeSugg()" title="close the list">×</button></span></div>
+    <div id="slist"></div>
+  </div>
+  <div id="msg"></div>
+  <div id="addedhdr"><span id="nadded">plotted</span><span>
+    <button class="small" onclick="addVariants()" title="replace the curves of the table by the U-Net score map with the weighted sampling of every run trained together with the U-Net on the cohort and encoder of the first row (TCGA-BRCA ER and CONCH v1.5 when the table is empty); horizontal lines stay">+ All ixtli variants</button>
+    <button class="small" onclick="preset()">default</button>
+    <button class="small" onclick="clearAll()">clear</button></span></div>
+  <div id="added"></div>
+</div>
+</div>
+<div id="controls">
+  <div class="axes">
+    <label>metric <select id="metric"></select></label>
+    <label>band <select id="band">
+      <option value="draws">spread over samplings</option>
+      <option value="folds">spread over folds</option>
+      <option value="total">spread over folds and samplings</option>
+      <option value="none">none</option></select></label>
+    <label><input type="checkbox" id="logx" checked> log x</label>
+    <label><input type="checkbox" id="autoy" checked> auto y</label>
+    <label>y from <input type="number" id="ymin" step="0.005" value="0.66"></label>
+    <label>to <input type="number" id="ymax" step="0.005" value="1.00"></label>
+  </div>
+</div>
+<div id="diagram" hidden></div>
+<div id="foot"></div>
+<script>
+const DATA = __DATA__, RUNS = __RUNS__, FIELDS = __FIELDS__, SKIPPED = __SKIPPED__,
+      PRESET = __PRESET__, VIEWS = __VIEWS__, METRICS = __METRICS__,
+      TILES = __TILES__, TRAINED = __TRAINING__, ASSETS = __ASSETS__;
+const PAL = ['#ff6b8a','#6aa9ff','#4ecb8d','#ffb454','#b48ead','#4dd0e1','#f06292','#9ccc65','#ffd54f','#7986cb'];
+const NA = 'n/a', NONE = '—', FNAME = Object.fromEntries(FIELDS);
+// A curve is one evaluation with one strategy; its key, the evaluation and the strategy,
+// names it in the table and in the link. Its fields are those of its run, the tile scores
+// and rule of the strategy, and its variant.
+DATA.forEach(d => {
+  d.r = RUNS[d.run];
+  d.key = d.r.id + ':' + d.strategy;
+  const t = TILES[d.strategy] || [NA, d.strategy, d.strategy];
+  d.v = Object.assign({}, d.r.f, {scores:t[0], rule:t[1], variant:d.variant});
+  d.tiles = t[2];
+});
+const BYKEY = new Map(DATA.map(d => [d.key, d]));
+// A view is a set of curves defined in the registry, listed under its type.
+VIEWS.forEach(v => { v.curves = v.curves.filter(c => BYKEY.has(c.id)); });
+const VTYPES = [...new Set(VIEWS.map(v => v.type))];
+// The query offers the fields with two values or more over all curves, n/a aside.
+const OFFER = FIELDS.map(([f]) => f)
+  .filter(f => new Set(DATA.map(d => d.v[f]).filter(v => v !== NA)).size > 1);
+let conds = [];     // {f, v}: field and value, v null for any value
+let items = [];     // {d, colour, show, band, width}: the table, in the order of its rows
+let menus = [];     // values listed by the value menu of each condition
+let sugg = null;    // curves listed by the open suggestions box, or null when it is closed
+let vsugg = [];     // views listed by the open suggestions box
+let lastHash = '';
+let legendHeight = 0;  // height of the legend under the plot, measured after each drawing
+const ASPECT = 0.625;  // height / width of the plotting area (16:10)
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const metric = () => document.getElementById('metric').value;
+const series = d => d.metrics[metric()];
+const msg = t => { document.getElementById('msg').textContent = t; };
+const cmp = (a, b) => (a === NA) - (b === NA) || a.localeCompare(b, undefined, {numeric:true});
+const has = d => items.some(i => i.d === d);
+// AUROC of a curve at k tiles; a classifier that reads no tile has the same value at every k.
+function auroc(d, k){
+  const s = d.metrics.auroc, j = d.k.indexOf(k);
+  return s && j >= 0 ? s.mean[j] : null;
+}
+const at64 = d => d.kind === 'level' ? auroc(d, 0) : d.kind === 'all' ? null : auroc(d, 64);
+const every = d => d.kind === 'level' ? null : auroc(d, 0);
+const fmt = v => v === null ? '—' : v.toFixed(3);
+
+// Texts of the components of a curve. The training reads "trained with ..."; the tile
+// scores lead to the rule, and a strategy without scores is named by its rule alone.
+const trained = d => TRAINED[d.v.training] || d.v.training;
+const tilesText = d => d.v.scores === NONE || d.v.scores === 'none' ? d.v.rule : `${d.v.scores} → ${d.v.rule}`;
+const badge = d => d.canonical ? ' <span class="badge" title="the canonical curve">ixtli</span>' : '';
+// Break points of the long words of the components, so that the columns of the table fit a
+// narrow panel; a soft hyphen shows only where a word is broken.
+const HYPHENS = {Aggregation:'Aggre-gation', aggregation:'aggre-gation', haematoxylin:'haema-toxylin',
+  thumbnail:'thumb-nail', positions:'posi-tions', transformer:'trans-former', CAMELYON17:'CAME-LYON17'};
+const HYPHEN_RE = new RegExp(`\\b(${Object.keys(HYPHENS).join('|')})\\b`, 'g');
+const hy = s => esc(s).replace(HYPHEN_RE, w => HYPHENS[w].replace('-', '&shy;'));
+const describe = d => [d.v.aggregation, trained(d), d.v.cohort, d.v.encoder, tilesText(d), d.v.variant].join(' · ');
+
+// Each value menu lists the values found among the curves that meet the other conditions,
+// with their number, so that no query comes back empty.
+const holds = (d, skip) => conds.every((c, i) => i === skip || c.v === null || d.v[c.f] === c.v);
+const matching = skip => DATA.filter(d => holds(d, skip));
+function renderQuery(){
+  for (let again = true; again;){
+    again = false;
+    conds.forEach((c, i) => {
+      if (c.v !== null && !matching(i).some(d => d.v[c.f] === c.v)){ c.v = null; again = true; }
+    });
+  }
+  menus = [];
+  document.getElementById('conds').innerHTML = conds.map((c, i) => {
+    const rows = matching(i), count = new Map();
+    rows.forEach(d => count.set(d.v[c.f], (count.get(d.v[c.f]) || 0) + 1));
+    const vals = menus[i] = [...count.keys()].sort(cmp);
+    const used = new Set(conds.filter((_, j) => j !== i).map(x => x.f));
+    const fields = OFFER.filter(f => !used.has(f)).map(f =>
+      `<option value="${f}" ${f===c.f?'selected':''}>${esc(FNAME[f])}</option>`).join('');
+    const values = `<option value="-1">any (${rows.length})</option>` + vals.map((v, j) =>
+      `<option value="${j}" ${v===c.v?'selected':''}>${esc(v || '—')} (${count.get(v)})</option>`).join('');
+    return `<div class="cond">
+      <select class="cf" title="field" onchange="setField(${i}, this.value)">${fields}</select>
+      <span class="eq">=</span>
+      <select class="cv" title="value" onchange="setValue(${i}, +this.value)">${values}</select>
+      <button class="x" onclick="delCond(${i})" title="remove this condition">×</button></div>`;
+  }).join('') || '<div class="hint">No condition: every curve matches.</div>';
+  document.getElementById('addcond').disabled = conds.length >= OFFER.length;
+  document.getElementById('nmatch').textContent = `${matching(-1).length} of ${DATA.length} curves match`;
+  if (sugg) renderSugg();
+}
+function addCond(){
+  const f = OFFER.find(f => !conds.some(c => c.f === f)); if (!f) return;
+  conds.push({f, v:null}); renderQuery();
+}
+function setField(i, f){ conds[i] = {f, v:null}; renderQuery(); }
+function setValue(i, j){ conds[i].v = j < 0 ? null : menus[i][j]; renderQuery(); }
+function delCond(i){ conds.splice(i, 1); renderQuery(); }
+
+// The suggestions are the views holding a curve that meets every condition, grouped by type,
+// then the matching curves not yet in the table.
+function search(){ sugg = []; renderSugg(); }
+function closeSugg(){ sugg = null; vsugg = []; document.getElementById('sugg').hidden = true; }
+function viewRow(v, j){
+  const n = v.curves.length, fresh = v.curves.filter(c => !has(BYKEY.get(c.id))).length;
+  const names = v.curves.map(c => describe(BYKEY.get(c.id))).join('\n');
+  return `<div class="sg" title="${esc(names)}"><div class="sx"><div>${esc(v.name)}</div>
+    <div class="sub">${esc(v.cohort)} · ${esc(v.encoder)} · ${n}${n < v.listed ? ' of ' + v.listed : ''} curves</div></div>
+    <button class="show" onclick="showView(${j})" title="replace the table by the curves of this view">Show</button>
+    <button class="plus" onclick="addView(${j})" ${fresh ? '' : 'disabled'}
+      title="${fresh ? 'add the curves of this view not in the table' : 'every curve of this view is in the table'}">+</button></div>`;
+}
+function renderSugg(){
+  const all = matching(-1);
+  sugg = all.filter(d => !has(d));
+  vsugg = VTYPES.flatMap(t => VIEWS.filter(v => v.type === t && v.curves.some(c => holds(BYKEY.get(c.id), -1))));
+  const inside = all.length - sugg.length;
+  document.getElementById('sugg').hidden = false;
+  document.getElementById('snote').textContent = `${all.length} matching curve${all.length===1?'':'s'}` +
+    (inside ? `, ${inside} already in the table` : '');
+  const add = document.getElementById('addall');
+  add.textContent = `+ all (${sugg.length})`;
+  add.disabled = !sugg.length;
+  const views = vsugg.map((v, j) =>
+    (j && vsugg[j - 1].type === v.type ? '' : `<div class="sgt">${esc(v.type || 'Other')}</div>`) + viewRow(v, j)).join('');
+  // Each curve in two lines: aggregation and training, then cohort, encoder, tiles and variant.
+  const curves = sugg.map((d, j) => {
+    const a = at64(d), v = a !== null ? a : every(d);
+    const at = d.kind === 'level' ? (d.strategy === 'thumbnail' ? 'no tiles' : 'its own k') : a !== null ? 'k = 64' : 'every tile';
+    return `<div class="sg"><div class="sx"><div>${esc(d.v.aggregation)}${badge(d)} <span class="sub">· ${esc(trained(d))}</span></div>
+      <div class="sub">${esc(d.v.cohort)} · ${esc(d.v.encoder)} · ${esc(tilesText(d))} · ${esc(d.v.variant)}</div></div>
+      <div class="num" title="AUROC${v===null?'':' '+v.toFixed(4)}">${fmt(v)}<div class="sub">${at}</div></div>
+      <button class="plus" onclick="addSugg(${j})" title="add to the table">+</button></div>`;
+  }).join('') || `<div class="hint" style="padding:8px 10px">${all.length ? 'Every matching curve is in the table.' : 'No curve matches.'}</div>`;
+  document.getElementById('slist').innerHTML = (vsugg.length
+    ? `<div class="sh">Views (${vsugg.length})</div>${views}<div class="sh">Curves (${sugg.length})</div>` : '') + curves;
+}
+function nextColour(){ return PAL.find(c => !items.some(i => i.colour === c)) || PAL[items.length % PAL.length]; }
+function add(d){ if (!has(d)) items.push({d, colour:nextColour(), show:true, band:true}); }
+function addSugg(j){ if (sugg && sugg[j]){ add(sugg[j]); msg(''); render(); } }
+function addAll(){ if (sugg){ sugg.forEach(add); msg(''); render(); } }
+
+// The curves of the default view or of a view replace the table, with their colours, widths
+// and bands.
+function load(curves){
+  items = [];
+  curves.forEach((p, i) => {
+    const d = BYKEY.get(p.id);
+    if (d && !has(d)) items.push({d, colour:p.colour || PAL[i % PAL.length], show:true,
+                                  band:p.band !== false, width:p.width || undefined});
+  });
+  msg(''); render();
+}
+function preset(){ load(PRESET); }
+function showView(j){ if (vsugg[j]) load(vsugg[j].curves); }
+// The curves of a view not yet in the table are added below its rows. Each keeps its colour
+// unless a row has it already, then it takes one of the variant colours, and keeps its width
+// unless a row is drawn thick already.
+function addView(j){
+  if (!vsugg[j]) return;
+  const used = c => items.some(i => i.colour === c);
+  vsugg[j].curves.forEach(p => {
+    const d = BYKEY.get(p.id);
+    if (!d || has(d)) return;
+    const colour = p.colour && !used(p.colour) ? p.colour : VPAL.find(c => !used(c)) || nextColour();
+    const width = p.width && !items.some(i => i.width) ? p.width : undefined;
+    items.push({d, colour, show:true, band:p.band !== false, width});
+  });
+  msg(''); render();
+}
+// Every run trained together with the U-Net on the cohort and encoder of the first row of the
+// table, each drawn with its own selector and the weighted sampling. The curves of the table are
+// replaced and the horizontal lines kept, so that the axis fits the variants; the canonical
+// curve is drawn first and thicker, the others in distinct colours and without bands.
+const VPAL = ['#6aa9ff','#4ecb8d','#ffb454','#b48ead','#4dd0e1','#9ccc65','#ffd54f','#7986cb',
+              '#e57373','#a1887f','#ce93d8','#80cbc4','#90a4ae'];
+function addVariants(){
+  const ref = items.length ? items[0].d.v : {cohort:'TCGA-BRCA ER', encoder:'CONCH v1.5'};
+  const rows = DATA.filter(d => d.v.cohort === ref.cohort && d.v.encoder === ref.encoder
+                                && d.v.training === 'together with the U-Net' && d.strategy === 'selector_sample');
+  if (!rows.length){ msg(`no run trained together with the U-Net on ${ref.cohort} with ${ref.encoder}`); return; }
+  rows.sort((a, b) => !!b.canonical - !!a.canonical || cmp(a.v.variant, b.v.variant));
+  items = items.filter(i => i.d.kind !== 'curve');
+  let j = 0;
+  rows.forEach(d => items.push(d.canonical
+    ? {d, colour:'#ff6b8a', show:true, band:false, width:4}
+    : {d, colour:VPAL[j++ % VPAL.length], show:true, band:false}));
+  msg(''); render();
+}
+function del(i){ items.splice(i, 1); render(); }
+function setCol(i, v){ items[i].colour = v; draw(); saveHash(); }
+function setShow(i, v){ items[i].show = v; renderTable(); draw(); saveHash(); }
+function clearAll(){ items = []; msg(''); render(); }
+
+// Components of the legend and of the line above the plot, in the order they are written.
+const PARTS = {
+  aggregation: d => d.v.aggregation,
+  tiles: d => d.tiles,
+  training: d => trained(d),
+  variant: d => d.v.variant,
+  cohort: d => d.v.cohort,
+  encoder: d => d.v.encoder,
+};
+let differ = new Set();  // components that differ among the plotted curves
+// The name of a curve in the legend holds the components that differ among the plotted
+// curves: aggregation, tiles and training, the variant in parentheses, then cohort and
+// encoder. A curve that differs from the others by its variant alone is named by it.
+function legendName(d){
+  const part = c => differ.has(c) ? [PARTS[c](d)] : [];
+  const main = [...part('aggregation'), ...part('tiles'), ...part('training')].join(' · ');
+  const v = differ.has('variant') ? d.v.variant : '';
+  const name = main && v ? `${main} (${v})` : main || v;
+  return [name, ...part('cohort'), ...part('encoder')].filter(Boolean).join(' · ') || d.v.variant;
+}
+// The line above the plot: the components common to every plotted curve.
+function renderCommon(shown){
+  const el = document.getElementById('common');
+  if (!shown.length){ el.textContent = ''; el.title = ''; return; }
+  const d = shown[0].d, order = ['cohort', 'encoder', 'aggregation', 'training', 'tiles', 'variant'];
+  const names = {cohort:'Cohort', encoder:'Encoder', aggregation:'Aggregation', training:'Training',
+                 tiles:'Selection scores and sampling', variant:'Variant'};
+  const same = order.filter(c => !differ.has(c) && ![NA, NONE, ''].includes(PARTS[c](d)));
+  el.textContent = same.map(c => PARTS[c](d)).join(' · ');
+  el.title = 'Common to every plotted curve\n' + same.map(c => `${names[c]}: ${PARTS[c](d)}`).join('\n');
+}
+// Model figures of a curve, drawn at the end of the page by the eye button of its row, one
+// curve at a time: the model at inference and, under it, in training, in the style of the
+// architecture figures of the paper. Every figure is one fixed template: each part of the
+// model (thumbnail, tile scores, score map, rule, tiles read, encoder, projection,
+// aggregation, slide vector, classifier, loss) has a slot at a fixed place, and a curve fills
+// each slot with its own content; a slot that does not apply is a faint dashed outline. Two
+// curves that differ in one component thus give figures that differ in that slot alone. A
+// slot whose content differs from the canonical curve's (of the same cohort and encoder when
+// there is one) is drawn in purple, and the caption of each figure lists the components and
+// settings that differ in it. The images are those of one example slide (ASSETS).
+let eyed = null;          // curve whose figures are open
+const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+// Feature width of each encoder, names of the networks and of the aggregations.
+const DIMS = {'CONCH v1.5': 768, 'H-optimus-0': 1536, 'Virchow2': 2560};
+const NETS = {resnet18: 'ResNet-18', resnet34: 'ResNet-34', resnet50: 'ResNet-50'};
+const MODELS = {abmil: 'ABMIL', clam_sb: 'CLAM-SB', clam_mb: 'CLAM-MB', dsmil: 'DSMIL', acmil: 'ACMIL',
+                transmil: 'TransMIL', dtfd_mil: 'DTFD-MIL'};
+// Settings compared between runs trained with the selector, listed by the captions, and the
+// fields each figure draws.
+const SETTINGS_COMPARED = ['thumbnail_size', 'sample_temperature', 'pool', 'budgets', 'top', 'k',
+  'k_min', 'k_max', 'relaxed_topk', 'tau', 'attn_align', 'clustering', 'dropout'];
+const INFERENCE_FIELDS = ['scores', 'rule', 'encoder', 'aggregation', 'thumbnail_size', 'sample_temperature', 'pool'];
+const TRAINING_FIELDS = ['training', 'encoder', 'aggregation', 'thumbnail_size', 'sample_temperature', 'pool',
+  'budgets', 'top', 'k', 'k_min', 'k_max', 'relaxed_topk', 'tau', 'tau_final', 'attn_align', 'clustering', 'dropout'];
+const EVERY_TILE = 'every_tile';
+const SELECTOR_TRAINING = ['together with the U-Net', 'random tiles, no U-Net'];
+
+function eye(i){
+  const d = items[i] && items[i].d;
+  eyed = !d || eyed === d ? null : d;
+  renderTable(); renderDiagram(true);
+}
+function closeDiagram(){ eyed = null; renderTable(); renderDiagram(); }
+function canonicalFor(d){
+  const all = DATA.filter(c => c.canonical);
+  return all.find(c => c.v.cohort === d.v.cohort && c.v.encoder === d.v.encoder)
+      || all.find(c => c.v.encoder === d.v.encoder) || all[0] || null;
+}
+// Run whose selector scores the tiles of a curve: its own, or the one named by the evaluation.
+function selectorRun(d){
+  if (d.v.selector_run === 'own') return d.r;
+  const id = (d.r.x || {}).selector_id
+    || d.r.id.split('/').slice(0, -2).concat(d.v.selector_run, 'evaluation').join('/');
+  return RUNS.find(r => r.id === id) || null;
+}
+// The competitors have no figures: the template draws ixtli and the MIL models.
+const COMPETITORS = ['zoommil', 'hdmil', 'lrmil'];
+const hasFigures = d => !COMPETITORS.includes((d.r.x || {}).model);
+// Components and settings of a curve that differ from the canonical curve: label, value and
+// the value of the canonical curve, by field.
+function differences(d, ref){
+  const out = new Map();
+  if (!ref) return out;
+  ['aggregation', 'training', 'encoder', 'scores', 'rule'].forEach(f => {
+    if (d.v[f] !== ref.v[f]) out.set(f, [FNAME[f], d.v[f], ref.v[f]]);
+  });
+  if (SELECTOR_TRAINING.includes(d.v.training) && SELECTOR_TRAINING.includes(ref.v.training)){
+    SETTINGS_COMPARED.forEach(f => {
+      if (d.v[f] !== ref.v[f]) out.set(f, [FNAME[f], d.v[f], ref.v[f]]);
+    });
+    const a = (d.r.x || {}).tau_final, b = (ref.r.x || {}).tau_final;
+    if (a !== b) out.set('tau_final', ['Final τ', a, b]);
+  }
+  return out;
+}
+
+// Drawing kit. Coordinates are those of a figure FIGW wide, scaled to the card.
+const FIGW = 1540;
+const DFONT = "'DejaVu Sans', Verdana, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const DC = {ink:'#141414', text:'#2b2f38', grey:'#555b66', edge:'#2e3548',
+  stack:'#b4c7e7', stackEdge:'#34405c', block:'#fbe3d6', enc:'#dde8f5', frozen:'#2f7bd9',
+  panel:'#f9f9f9', panelEdge:'#c8c8c8', zoom:'#edf0f5', zoomEdge:'#9aa1ad', bar:'#9aa3ae',
+  att:'#7393cc', blue:'#2e78d6', brown:'#8b5a3c', dark:'#2e3a52', green:'#6aaa44',
+  greenEdge:'#4b7d2e', red:'#ff2a2a', redEdge:'#b10e0e', wire:'#93acdf', loss:'#f5d9d9',
+  align:'#c0392b', purple:'#7a1fa2', pfill:'#f4e8f9', dot:'#1891d6', small:'#f8cbad',
+  total:'#fdf0e6', arc:'#9a9a9a', faint:'#c3c8d1', faintText:'#99a0ab', pfaint:'#c99fdc'};
+// Bar charts of the panels: 16 tiles, the same in every chart so that they read together.
+const BARS = {
+  s: [.14, .3, .7, .95, .4, .12, .06, .62, .82, 1, .42, .22, .12, .48, .76, .25],
+  p: [.05, .08, .3, .8, .13, .04, .03, .2, .45, 1, .12, .06, .04, .15, .4, .07],
+  att: [.07, .1, .28, .62, .12, .07, .06, .14, .48, 1, .1, .09, .07, .14, .36, .07],
+  hema: [.2, .35, .55, .7, .6, .3, .15, .5, .9, .8, .45, .3, .2, .65, 1, .35],
+  sim: [.2, .3, .45, .7, .35, .15, .1, .4, .75, 1, .3, .25, .15, .5, .6, .2],
+  w1: [.16, .05, .03, .9, .85, .02, 0, .02, .5, .97, .06, .02, 0, .3, .12, 0],
+  w2: [.04, .1, .9, 1, .95, .2, .1, 1, .95, 1, .7, .25, .45, .9, .95, .08],
+  wst: [0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0],
+};
+// Tiles chosen in the cartoons: the draw, the k highest, uniform, grid; and the hard draws of
+// the training branches.
+const PICK = {sample: [3, 4, 9, 13], topk: [3, 8, 9, 14], random: [1, 6, 10, 12], grid: [1, 5, 9, 13],
+              hard1: [3, 4, 9, 13], hard2: [2, 3, 4, 7, 8, 9, 10, 13, 14]};
+const mask = idx => BARS.s.map((_, i) => idx.includes(i) ? 1 : 0);
+const norm = v => { const m = Math.max(...v); return v.map(x => x / m); };
+const times = (a, b) => norm(a.map((x, i) => Math.exp(3 * x) * b[i]));
+const r1 = v => Math.round(v * 10) / 10;
+let measureCtx = null;
+// Width of a text in the figure's font; with math, "_i" and "_{ij}" are subscripts.
+function tw(s, size, bold, math){
+  if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+  measureCtx.font = `${bold ? 'bold ' : ''}${size}px ${DFONT}`;
+  const t = math ? String(s).replace(/_\{([^}]*)\}|_(\S)/g, '$1$2') : String(s);
+  return measureCtx.measureText(t).width * (math && /_/.test(s) ? 0.97 : 1);
+}
+function rich(s, size){
+  const d = r1(size * 0.3), f = r1(size * 0.72);
+  return esc(s).replace(/_\{([^}]*)\}|_(\S)/g, (m, a, b) =>
+    `<tspan dy="${d}" font-size="${f}">${a !== undefined ? a : b}</tspan><tspan dy="-${d}"> </tspan>`);
+}
+const bx = (x, y, w, h, low) => ({x, y, w, h, r: x + w, b: y + h, cx: x + w / 2, cy: y + h / 2, low: low || y + h});
+const union = (...bs) => { const x = Math.min(...bs.map(b => b.x)), y = Math.min(...bs.map(b => b.y));
+  return bx(x, y, Math.max(...bs.map(b => b.r)) - x, Math.max(...bs.map(b => b.b)) - y); };
+
+class Fig {
+  // hot: names of the slots drawn in purple; sigs collects the content of every slot.
+  constructor(hot){ this.o = []; this.z = []; this.hot = hot || new Set(); this.sigs = {}; }
+  slot(name, sig){ this.sigs[name] = JSON.stringify(sig); return this.hot.has(name); }
+  text(x, y, s, o = {}){
+    const size = o.size || 13, anchor = o.anchor || 'middle', w = tw(s, size, o.bold, o.math);
+    const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    this.o.push(`<text x="${r1(x)}" y="${r1(y)}" font-size="${size}"` +
+      `${o.bold ? ' font-weight="bold"' : ''}${anchor !== 'start' ? ` text-anchor="${anchor}"` : ''}` +
+      ` fill="${o.fill || DC.ink}"${o.italic ? ' font-style="italic"' : ''}` +
+      `${o.under ? ' text-decoration="underline"' : ''}>${o.math ? rich(s, size) : esc(s)}</text>`);
+    return {x: x0, w, r: x0 + w};
+  }
+  lines(x, y, arr, o = {}){
+    const lh = o.lh || (o.size || 13) * 1.5;
+    arr.forEach((s, i) => this.text(x, y + i * lh, s, o));
+    return y + (arr.length - 1) * lh;
+  }
+  rect(x, y, w, h, o = {}){
+    (o.back ? this.z : this.o).push(`<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"` +
+      `${o.rx ? ` rx="${o.rx}"` : ''} fill="${o.fill || 'none'}"` +
+      `${o.stroke ? ` stroke="${o.stroke}" stroke-width="${o.sw || 1}"` : ''}` +
+      `${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}/>`);
+  }
+  path(d, o = {}){
+    (o.back ? this.z : this.o).push(`<path d="${d}" fill="${o.fill || 'none'}"` +
+      `${o.stroke !== null ? ` stroke="${o.stroke || DC.ink}" stroke-width="${o.sw || 1.7}"` : ''}` +
+      `${o.dash ? ` stroke-dasharray="${o.dash}"` : ''} stroke-linejoin="round"/>`);
+  }
+  line(pts, o = {}){
+    this.path('M' + pts.map(([x, y]) => `${r1(x)},${r1(y)}`).join('L'), o);
+  }
+  // A polyline ending in an arrowhead.
+  arrow(pts, o = {}){
+    const c = o.color || DC.ink, hs = o.head || 8;
+    const [x1, y1] = pts[pts.length - 2], [x2, y2] = pts[pts.length - 1];
+    const a = Math.atan2(y2 - y1, x2 - x1), cut = Math.min(hs * 0.75, Math.hypot(x2 - x1, y2 - y1));
+    this.line(pts.slice(0, -1).concat([[x2 - Math.cos(a) * cut, y2 - Math.sin(a) * cut]]),
+              {stroke: c, sw: o.sw || 1.8, dash: o.dash, back: o.back});
+    const w = hs * 0.45, hx = x2 - Math.cos(a) * hs, hy = y2 - Math.sin(a) * hs;
+    const p = [[x2, y2], [hx + Math.sin(a) * w, hy - Math.cos(a) * w], [hx - Math.sin(a) * w, hy + Math.cos(a) * w]];
+    this.path('M' + p.map(([u, v]) => `${r1(u)},${r1(v)}`).join('L') + 'Z', {fill: c, stroke: null, back: o.back});
+  }
+  // Horizontal arrow with a label above it.
+  harrow(x1, x2, y, label, o = {}){
+    this.arrow([[x1, y], [x2, y]], o);
+    if (label) this.text((x1 + x2) / 2, y - 8, label, {size: 13.5, math: true, fill: o.color || DC.ink});
+  }
+  circle(x, y, r, o = {}){
+    this.o.push(`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${o.fill || 'none'}"` +
+      `${o.stroke ? ` stroke="${o.stroke}" stroke-width="${o.sw || 1.5}"` : ''}/>`);
+  }
+  img(x, y, w, h, key, hot){
+    if (ASSETS[key]) this.o.push(`<image href="${ASSETS[key]}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="none"/>`);
+    else this.rect(x, y, w, h, {fill: '#eceef2'});
+    this.rect(x, y, w, h, {stroke: hot ? DC.purple : DC.edge, sw: hot ? 2.4 : 1.3});
+    return bx(x, y, w, h);
+  }
+  // Tiles on the grey thumbnail, at positions given as fractions of its sides.
+  dots(x, y, s, pts, hot){
+    this.img(x, y, s, s, 'thumb_grey', hot);
+    (pts || []).forEach(([u, v]) => this.circle(x + u * s, y + v * s, s > 110 ? 3.2 : 2.6, {fill: DC.dot, stroke: '#fff', sw: 0.9}));
+    return bx(x, y, s, s);
+  }
+  // Purple ground behind a slot whose content differs from the canonical curve's; with at,
+  // the ground goes at that place of the drawing (over a panel, under its content).
+  mark(b, hot, pad = 6, at){
+    if (!hot) return;
+    const n = this.o.length;
+    this.rect(b.x - pad, b.y - pad, b.w + 2 * pad, b.h + 2 * pad,
+              {fill: DC.pfill, stroke: DC.purple, sw: 1.6, dash: '6 4', rx: 10, back: at === undefined});
+    if (at !== undefined) this.o.splice(at, 0, this.o.splice(n, 1)[0]);
+  }
+  // Faint dashed outline of a slot that does not apply.
+  faint(x, y, w, h, label, o = {}){
+    this.rect(x, y, w, h, {stroke: DC.faint, sw: 1.4, dash: '6 5', rx: o.rx === undefined ? 10 : o.rx, fill: o.fill || '#fcfcfd', back: o.back});
+    const ls = [].concat(label || []), size = o.size || 12.5, lh = size * 1.45;
+    ls.forEach((s, i) => this.text(x + w / 2, y + h / 2 + size * 0.35 + (i - (ls.length - 1) / 2) * lh, s,
+                                   {size, fill: DC.faintText, italic: true}));
+    return bx(x, y, w, h);
+  }
+  // A method block: bold title and one line; copies > 1 draws a stack of blocks.
+  block(x, y, w, h, title, sub, o = {}){
+    const hot = o.hot, fill = hot ? DC.pfill : (o.fill || DC.block), edge = hot ? DC.purple : DC.edge;
+    const n = o.copies || 1, off = n > 3 ? 5 : 8;
+    for (let i = n - 1; i > 0; i--)
+      this.rect(x + i * off, y - i * off, w, h, {fill, stroke: edge, sw: 1.6, rx: 10});
+    this.rect(x, y, w, h, {fill, stroke: edge, sw: hot ? 2.6 : 2, rx: 10});
+    if (n > 1) this.text(x + w + (n - 1) * off + 3, y - (n - 1) * off + 3, `×${n}`, {size: 14, bold: true, anchor: 'start'});
+    const ts = o.size || 15.5, ss = o.subSize || 12.5;
+    this.text(x + w / 2, y + h / 2 + (sub ? -ss * 0.45 : ts * 0.35), title, {size: ts, bold: true, fill: hot ? DC.purple : DC.ink});
+    if (sub) this.text(x + w / 2, y + h / 2 + ss * 1.35, sub, {size: ss, fill: o.subColor || DC.text, math: true});
+    return bx(x, y, w, h);
+  }
+  // A small rounded label under a block.
+  tag(x, y, s, color){
+    const w = tw(s, 11.5, true) + 14;
+    this.rect(x - w / 2, y - 12, w, 18, {fill: '#fff', stroke: color, sw: 1.3, rx: 9});
+    this.text(x, y + 1.5, s, {size: 11.5, bold: true, fill: color});
+  }
+  // Rounded detail panel, and the dashed zoom that joins it to its block.
+  panel(x, y, w, h, hot){
+    this.rect(x, y, w, h, {fill: hot ? '#fcf7fe' : DC.panel, stroke: hot ? DC.purple : DC.panelEdge, sw: hot ? 2 : 1.4, rx: 12});
+    return bx(x, y, w, h);
+  }
+  zoom(b, p, faint){
+    const pts = [[b.x + 4, b.b], [b.r - 4, b.b], [p.r, p.y], [p.x, p.y]];
+    if (!faint) this.path('M' + pts.map(([u, v]) => `${r1(u)},${r1(v)}`).join('L') + 'Z', {fill: DC.zoom, stroke: null, back: true});
+    this.line([pts[0], pts[3]], {stroke: faint ? DC.faint : DC.zoomEdge, sw: 1.3, dash: '4 3', back: true});
+    this.line([pts[1], pts[2]], {stroke: faint ? DC.faint : DC.zoomEdge, sw: 1.3, dash: '4 3', back: true});
+  }
+  // Bar chart of values in [0, 1]: one colour per bar or for all, dashed frames on some bars.
+  bars(x, y, w, h, vals, o = {}){
+    const n = vals.length, step = w / n, bw = step * 0.72;
+    vals.forEach((v, i) => {
+      const c = Array.isArray(o.color) ? o.color[i] : (o.color || DC.bar);
+      if (v > 0) this.rect(x + i * step + (step - bw) / 2, y + h * (1 - v), bw, h * v, {fill: c});
+      if (o.frames && o.frames.includes(i))
+        this.rect(x + i * step + (step - bw) / 2 - 1, y, bw + 2, h, {stroke: DC.ink, sw: 1, dash: '2 2'});
+    });
+    this.line([[x - 2, y + h], [x + w + 2, y + h]], {stroke: DC.ink, sw: 1.4});
+    if (o.title) this.text(x + w / 2, y - 9, o.title, {size: o.titleSize || 12.5, math: true, fill: o.titleColor || DC.ink});
+    return bx(x, y, w, h);
+  }
+  // Curly brace over [x1, x2] with its tips at y.
+  brace(x1, x2, y, color){
+    const m = (x1 + x2) / 2, h = 14, r = Math.min(12, (x2 - x1) / 6);
+    this.path(`M${r1(x1)},${y} C${r1(x1)},${y - h * .65} ${r1(x1 + r)},${y - h * .6} ${r1(x1 + r * 1.8)},${y - h * .6}` +
+      ` L${r1(m - r * 1.8)},${y - h * .6} C${r1(m - r * .5)},${y - h * .6} ${r1(m)},${y - h * .75} ${r1(m)},${y - h}` +
+      ` C${r1(m)},${y - h * .75} ${r1(m + r * .5)},${y - h * .6} ${r1(m + r * 1.8)},${y - h * .6}` +
+      ` L${r1(x2 - r * 1.8)},${y - h * .6} C${r1(x2 - r)},${y - h * .6} ${r1(x2)},${y - h * .65} ${r1(x2)},${y}`,
+      {stroke: color || DC.ink, sw: 2.4});
+  }
+  // Stack of square feature maps, the front sheet lower right.
+  sqStack(x, cy, side, n){
+    const off = 3, tot = side + (n - 1) * off, top = cy - tot / 2;
+    for (let i = 0; i < n; i++)
+      this.rect(x + i * off, top + i * off, side, side, {fill: DC.stack, stroke: DC.stackEdge, sw: 1});
+    const b = bx(x, top, tot, tot);
+    b.front = bx(x + (n - 1) * off, top + (n - 1) * off, side, side);
+    return b;
+  }
+  // Stack of narrow sheets: a bag of feature vectors.
+  vStack(x, cy, w, h, n, o = {}){
+    const off = 4.5, top = cy - (h + (n - 1) * off) / 2;
+    for (let i = 0; i < n; i++)
+      this.rect(x + i * off, top + i * off, w, h, {fill: o.fill || DC.stack, stroke: DC.stackEdge, sw: 1});
+    const b = bx(x, top, w + (n - 1) * off, h + (n - 1) * off);
+    b.back = bx(x, top, w, h); b.front = bx(x + (n - 1) * off, top + (n - 1) * off, w, h);
+    return b;
+  }
+  // A vector drawn as cells.
+  vec(x, cy, o = {}){
+    const n = o.cells || 6, cw = o.cw || 13, h = o.h || 17;
+    for (let i = 0; i < n; i++) this.rect(x + i * cw, cy - h / 2, cw, h, {fill: o.fill || DC.stack, stroke: DC.stackEdge, sw: 1});
+    if (o.top) this.text(x + n * cw / 2, cy - h / 2 - 8, o.top, {size: o.topSize || 14, math: true});
+    if (o.bottom) this.text(x + n * cw / 2, cy + h / 2 + 17, o.bottom, {size: 12.5});
+    return bx(x, cy - h / 2, n * cw, h, cy + h / 2 + (o.bottom ? 22 : 0));
+  }
+  // The figure, of a fixed size: the template's, whatever the content.
+  svg(W, H){
+    return `<svg class="dfig" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"` +
+      ` font-family="${DFONT.replace(/"/g, "'")}" role="img" xmlns="http://www.w3.org/2000/svg">` +
+      `<rect width="${W}" height="${H}" fill="#fff"/>${this.z.join('')}${this.o.join('')}</svg>`;
+  }
+}
+
+// Lines broken into lines at most maxW wide.
+function wrap(lines, size, maxW){
+  const out = [];
+  lines.forEach(l => {
+    let cur = '';
+    l.split(' ').forEach(w => { const t = cur ? cur + ' ' + w : w; if (cur && tw(t, size) > maxW){ out.push(cur); cur = w; } else cur = t; });
+    if (cur) out.push(cur);
+  });
+  return out;
+}
+// The classifier as a small network: five inputs, one output per class.
+function drawNet(F, x, cy, classes, o = {}){
+  const C = classes.length, sp = C <= 3 ? 30 : C <= 5 ? 24 : 18, rr = C <= 3 ? 9.5 : 8;
+  const ins = [-2, -1, 0, 1, 2].map(i => cy + i * 22), xo = x + 9, xr = x + 80;
+  const outs = classes.map((_, i) => cy + (i - (C - 1) / 2) * sp);
+  ins.forEach(y => outs.forEach((v, j) => { if (classes[j] !== '⋮') F.line([[xo, y], [xr, v]], {stroke: DC.wire, sw: 0.9}); }));
+  ins.forEach(y => F.circle(xo, y, 8, {fill: DC.green, stroke: DC.greenEdge, sw: 1.6}));
+  let lw = 0;
+  outs.forEach((y, j) => {
+    if (classes[j] === '⋮'){ F.text(xr, y + 6, '⋮', {size: 16, bold: true}); return; }
+    F.circle(xr, y, rr, {fill: DC.red, stroke: DC.redEdge, sw: 1.6});
+    lw = Math.max(lw, F.text(xr + rr + 6, y + 5, classes[j], {size: 14, bold: true, anchor: 'start'}).w);
+  });
+  const top = Math.min(ins[0], outs[0]) - 12, bot = Math.max(ins[4], outs[C - 1]) + 12;
+  F.text(x + 45, cy - 62, o.title || 'Classifier', {size: 15, bold: true, fill: o.hot ? DC.purple : DC.ink});
+  if (o.sub) F.text(x + 45, bot + 17, o.sub, {size: 12.5, fill: DC.grey});
+  const b = bx(x, top - 28, xr + rr + 8 + lw - x, bot - top + 28 + (o.sub ? 26 : 0));
+  b.outR = xr + rr + 8 + lw;
+  F.mark(b, o.hot, 6);
+  return b;
+}
+// The gated attention of Ilse et al.: tile, tanh layer and sigmoid gate, product, linear.
+function drawGate(F, x, y, out){
+  const sb = (bx_, by, s) => { const w = tw(s, 13) + 14; F.rect(bx_, by - 13, w, 24, {fill: DC.small, stroke: DC.brown, sw: 1.3}); F.text(bx_ + w / 2, by + 4, s, {size: 13}); return w; };
+  F.text(x, y + 33, 'tile', {size: 14, anchor: 'start'});
+  const gx = x + 50;
+  F.arrow([[x + 30, y + 24], [gx, y + 4]], {sw: 1.4, head: 6});
+  F.arrow([[x + 30, y + 32], [gx, y + 52]], {sw: 1.4, head: 6});
+  const w1 = sb(gx, y, 'tanh layer'), w2 = sb(gx, y + 56, 'sigmoid gate'), mx = gx + Math.max(w1, w2) + 28;
+  F.arrow([[gx + w1 + 4, y + 2], [mx - 9, y + 22]], {sw: 1.4, head: 6});
+  F.arrow([[gx + w2 + 4, y + 54], [mx - 9, y + 34]], {sw: 1.4, head: 6});
+  F.text(mx, y + 35, '×', {size: 20});
+  F.arrow([[mx + 10, y + 28], [mx + 26, y + 28]], {sw: 1.4, head: 6});
+  const wl = sb(mx + 30, y + 28, 'linear');
+  F.arrow([[mx + 34 + wl, y + 28], [mx + 54 + wl, y + 28]], {sw: 1.4, head: 6});
+  F.text(mx + 59 + wl, y + 33, out || 'score', {size: 14, anchor: 'start'});
+  return y + 72;
+}
+// The template: x positions of the slots, shared by both figures.
+const TX = {in: 20, inS: 112, srcX: 162, srcR: 836, map: 870, mapS: 112, bend: 1006, alignX: 1034,
+  RX: 1065, RW: 415, ruleY: 36, ruleH: 68, panY: 128, kx: 1105, mx: 1140,
+  tiles: 32, tilesS: 76, enc: 132, encW: 108, fc: 262, fcR: 352, agg: 376, aggR: 896, a0: 392, a1: 880,
+  wIn: 760, m: 920, net: 1032, loss: 1215, lossW: 255, right: 1490};
+// The y positions of a figure: section (a) is the same in both, section (b) follows the rule
+// panel, taller in training.
+function geometry(tr){
+  const panB = TX.panY + (tr ? 362 : 300), g = {CY: 250, panB, tr};
+  g.bTitle = panB + (tr ? 54 : 42);
+  if (tr){ g.yA = panB + 16; g.yW = [panB + 60, panB + 70, panB + 80]; g.cy = panB + 166; }
+  else { g.yK = panB + 58; g.yM = panB + 80; g.cy = panB + 160; }
+  g.aggTop = g.cy - 56; g.aggBot = g.cy + 70;
+  g.pY = g.cy + 130; g.pH = tr ? 440 : 214;
+  g.P1 = tr ? [200, 345] : [250, 360];
+  g.P2 = tr ? [570, 515] : [640, 540];
+  g.P3 = [1105, 375];
+  return g;
+}
+
+// What a curve puts in the slots: its components, settings and the run of its selector.
+function figContext(d){
+  const v = d.v, x = d.r.x || {}, s = d.strategy;
+  const num = t => t === undefined || t === null || t === NA || t === NONE || t === '' || t === 'unset' || isNaN(+t) ? null : +t;
+  const src = s === EVERY_TILE ? 'every' : (s === 'thumbnail' || x.model === 'thumbnail') ? 'thumbnail' : s.split('_')[0];
+  const rule = s.endsWith('_sample') ? 'sample' : s.endsWith('_topk') ? 'topk' : src;
+  const sel = src === 'selector' ? selectorRun(d) : null;
+  const train = x.model === 'thumbnail' ? 'thumbnail' : v.training === 'together with the U-Net' ? 'ixtli'
+              : v.training === 'random tiles, no U-Net' ? 'random' : 'baseline';
+  const head = x.model === 'thumbnail' ? 'thumbnail' : (!x.model || x.model === 'clam_sb') ? 'abmil' : x.model;
+  const classes = Array.isArray(x.classes) && x.classes.length
+    ? x.classes.map(t => String(t).replace(/-$/, '−')) : ['class 1', '⋮', 'class C'];
+  const budgetKey = {'three branches': 'sandwich', 'one branch, drawn k': 'drawn', 'one branch, k': 'fixed'}[v.budgets] || 'sandwich';
+  const sandwich = (train === 'ixtli' || train === 'random') ? budgetKey : 'every';
+  return {d, v, x, s, src, rule, sel, sx: (sel && sel.x) || {}, sf: (sel && sel.f) || {}, train, head, classes,
+    name: MODELS[x.model] || v.aggregation, num, view: x.view || {}, D: DIMS[v.encoder] || 'D',
+    budgets: sandwich, nb: sandwich === 'sandwich' ? 3 : 1, k: num(v.k) || 64, kmin: num(v.k_min) || 4,
+    kmax: num(v.k_max) || num(v.k) || 64, topAll: v.top !== 'k_max tiles', lambda: num(v.attn_align) || 0,
+    mu: num(v.clustering) || 0, dropout: num(v.dropout) || 0, bagWeight: num(x.bag_weight),
+    poolSel: v.pool === 'score map s', st: v.relaxed_topk === 'straight-through', sinkhorn: v.relaxed_topk === 'Sinkhorn soft top-k',
+    tau: num(v.tau), tauF: num(x.tau_final), T: num(v.sample_temperature)};
+}
+const TILES_N = () => (ASSETS.tiles_n || 22249).toLocaleString('en-US');
+const fmtNum = v => v === null || v === undefined ? '?' : (+v !== 0 && Math.abs(+v) < 0.01) ? (+v).toExponential().replace('e-', 'e-') : String(+v);
+
+// Section (a): input, tile scores, score map and rule, the same template in both figures.
+function titleA(c, tr){
+  if (tr) return {ixtli: '(a) Selector: a U-Net scores every tile from the thumbnail alone',
+    random: '(a) No selector: each branch draws its tiles uniformly at random',
+    baseline: '(a) No selection: every tile of the slide at every step',
+    thumbnail: '(a) Thumbnail classifier: a ResNet-34 trained on the thumbnail alone'}[c.train];
+  if (c.src === 'selector' && c.v.selector_run !== 'own')
+    return `(a) Selector of ${c.v.selector_run}: a U-Net scores every tile from the thumbnail alone`;
+  return {selector: '(a) Selector: a U-Net scores every tile from the thumbnail alone',
+    hema: '(a) Haematoxylin: a score of every tile from the thumbnail, without training',
+    attention: '(a) Aggregation weights: every tile is encoded and scored by the model\'s attention',
+    grid: '(a) Regular grid: the tile positions alone, no scores',
+    random: '(a) Uniform sampling: no tile scores', every: '(a) Every tile: no selection',
+    thumbnail: '(a) Thumbnail classifier: a ResNet-34 reads the whole thumbnail'}[c.src] || '(a) Selection scores and sampling';
+}
+function inputKind(c, tr){
+  if (tr) return c.train === 'ixtli' || c.train === 'thumbnail' ? 'thumb' : null;
+  return {selector: 'thumb', hema: 'thumb', thumbnail: 'thumb', attention: 'slide'}[c.src] || null;
+}
+function thumbSize(c, tr){
+  if (tr || c.src === 'thumbnail') return c.num(c.v.thumbnail_size);
+  if (c.src === 'selector') return c.num(c.sf.thumbnail_size);
+  return c.num(c.view.thumbnail_size) || 1024;
+}
+function slotInput(F, c, g, tr){
+  const kind = inputKind(c, tr), size = kind === 'thumb' ? thumbSize(c, tr) : null;
+  const hot = F.slot('input', [kind, size]);
+  const x = TX.in, s = TX.inS, y = g.CY - s / 2, cx = x + s / 2;
+  if (!kind){ const b = F.faint(x, y, s, s, ['thumbnail', 'not read']); F.mark(b, hot, 5); return b; }
+  const b = F.img(x, y, s, s, 'thumb', hot), col = hot ? DC.purple : DC.ink;
+  F.text(cx, g.CY + 78, 'INPUT', {size: 14, bold: true, fill: col});
+  F.text(cx, g.CY + 96, kind === 'slide' ? 'the slide' : 'thumbnail', {size: 13.5, fill: col});
+  F.text(cx, g.CY + 114, kind === 'slide' ? 'N tiles at 20×' : size ? `${size}×${size}×3` : '', {size: 13.5, fill: col});
+  return b;
+}
+function sourceKind(c, tr){
+  if (tr) return {ixtli: 'unet', thumbnail: 'resnet'}[c.train] || 'none';
+  return {selector: 'unet', hema: 'hema', attention: 'oracle', thumbnail: 'resnet'}[c.src] || 'none';
+}
+function unetLevels(arch, S){
+  return arch === 'simple'
+    ? {enc: [[S, 32], [S / 2, 64], [S / 4, 128], [S / 8, 256], [S / 16, 256]],
+       dec: [[S / 8, 128], [S / 4, 64], [S / 2, 32], [S, 32]]}
+    : {enc: [[S / 2, 64], [S / 4, 64], [S / 8, 128], [S / 16, 256], [S / 32, 512]],
+       dec: [[S / 16, 256], [S / 8, 128], [S / 4, 64], [S / 2, 32]]};
+}
+// Encoder (and decoder) of a U-Net, or the stages of a ResNet, as stacks of feature maps.
+function drawStacks(F, c, g, levels, decoder, titles, hot, withInput){
+  const CY = g.CY, sheets = ch => ch <= 32 ? 3 : ch <= 64 ? 4 : ch <= 128 ? 5 : ch <= 256 ? 6 : 7;
+  const side = sp => 26 + (Math.log2(Math.max(sp, 8)) - 5) * 10.5, gap = 12, mid = 28;
+  const span = (lv, f) => lv.reduce((a, [sp, ch]) => a + side(sp) * f + (sheets(ch) - 1) * 3, 0) + gap * (lv.length - 1);
+  const room = decoder ? TX.srcR - TX.srcX : 340;
+  let f = 1;
+  while (span(levels.enc, f) + (decoder ? mid + span(levels.dec, f) : 0) > room && f > 0.5) f -= 0.02;
+  let x = TX.srcX;
+  const put = lv => lv.map(([sp, ch]) => { const b = F.sqStack(x, CY, side(sp) * f, sheets(ch)); x = b.r + gap; b.dim = `${sp}×${sp}×${ch}`; return b; });
+  const enc = put(levels.enc);
+  x += mid - gap;
+  const dec = decoder ? put(levels.dec) : [];
+  const all = enc.concat(dec), half = Math.max(...all.map(b => b.h)) / 2;
+  all.forEach((b, i) => F.text(b.cx, CY + half + 19 + (i % 2) * 17, b.dim, {size: 12.5}));
+  // Receptive fields: a dashed square of each map seen by a point of the next.
+  const dot = b => [b.front.x + b.front.w * 0.62, CY + 2];
+  const chain = withInput ? [null].concat(enc) : enc;
+  chain.slice(0, -1).forEach((a, i) => {
+    const q = a ? Math.max(7, a.front.w * 0.2) : 16;
+    const [sx, sy] = a ? [a.front.x + a.front.w * 0.16, CY + a.front.w * 0.06] : [TX.in + 62, CY - 12];
+    const [dx, dy] = dot(chain[i + 1]);
+    F.rect(sx, sy, q, q, {stroke: '#6b6f78', sw: 1, dash: '3 2'});
+    F.line([[sx + q, sy], [dx, dy]], {stroke: '#6b6f78', sw: 1.1, dash: '4 3'});
+    F.line([[sx + q, sy + q], [dx, dy]], {stroke: '#6b6f78', sw: 1.1, dash: '4 3'});
+    F.circle(dx, dy, 3, {fill: '#55595f'});
+  });
+  if (decoder) [[3, 0], [2, 1], [1, 2], [0, 3]].forEach(([e, k], j) => {
+    const a = enc[e], b = dec[k], ya = a.y - 3, yb = b.y - 3, h = 62 + j * 26;
+    const qx = (a.cx + b.cx) / 2, qy = Math.min(ya, yb) - h;
+    F.path(`M${r1(a.cx)},${r1(ya)} Q${r1(qx)},${r1(qy)} ${r1(b.cx)},${r1(yb)}`, {stroke: DC.arc, sw: 1.6});
+    F.arrow([[b.cx - (b.cx - qx) * 0.07, yb - (yb - qy) * 0.07], [b.cx, yb]], {color: DC.arc, sw: 1.6, head: 8});
+  });
+  const col = hot ? DC.purple : DC.ink;
+  const head = (lo, hi, t) => {
+    F.brace(lo, hi, 120, col);
+    F.text((lo + hi) / 2, 62, t[0], {size: 15.5, bold: true, fill: col});
+    F.text((lo + hi) / 2, 80, t[1], {size: 15, bold: true, under: true, fill: col});
+    F.text((lo + hi) / 2, 98, t[2], {size: 15, fill: col});
+  };
+  head(enc[0].x, enc[enc.length - 1].r, titles[0]);
+  if (decoder) head(dec[0].x, dec[dec.length - 1].r, titles[1]);
+  return {enc, dec, r: (decoder ? dec : enc).slice(-1)[0].r, box: union(...all)};
+}
+function slotSource(F, c, g, tr){
+  const kind = sourceKind(c, tr), CY = g.CY;
+  const S = thumbSize(c, tr) || 1024;
+  const arch = kind === 'unet' ? (tr ? c.x.unet_arch : c.sx.unet_arch) || 'resnet34' : null;
+  const sig = kind === 'unet' ? [kind, arch, S] : kind === 'resnet' ? [kind, c.x.arch, S, tr]
+            : kind === 'oracle' ? [kind, c.head, c.v.encoder] : kind === 'none' ? [kind, tr ? c.train : c.src] : [kind];
+  const hot = F.slot('source', sig);
+  const out = {kind};
+  if (kind === 'unet'){
+    const enc = arch === 'simple' ? ['U-Net encoder', 'small U-Net', 'random weights'] : ['U-Net encoder', 'ResNet-34', 'ImageNet weights'];
+    const st = drawStacks(F, c, g, unetLevels(arch, S), true, [enc, ['U-Net decoder', 'Upsampling', '+ skip connections']],
+                          hot, inputKind(c, tr) === 'thumb');
+    F.mark(bx(TX.srcX - 4, 44, TX.srcR - TX.srcX + 8, 300), hot, 0);
+    F.arrow([[st.r + 6, CY], [TX.map - 4, CY]]);
+  } else if (kind === 'resnet'){
+    const L = unetLevels('resnet34', S);
+    const st = drawStacks(F, c, g, {enc: L.enc, dec: []}, false,
+                          [['CNN on the thumbnail', NETS[c.x.arch] || 'ResNet-34', 'ImageNet weights, fine-tuned']], hot, true);
+    F.arrow([[st.r + 6, CY], [st.r + 34, CY]]);
+    const v = F.vec(st.r + 40, CY, {top: 'average pool', bottom: '512', topSize: 13});
+    out.gap = v;
+    if (tr) F.text(st.r - 80, CY + 104, 'training: random flips and quarter turns', {size: 12.5, italic: true, fill: DC.grey});
+    F.mark(bx(TX.srcX - 4, 44, v.r - TX.srcX + 12, 300), hot, 0);
+  } else if (kind === 'hema'){
+    F.arrow([[TX.in + TX.inS + 4, CY], [326, CY]]);
+    const b = F.block(330, CY - 34, 320, 68, 'Colour deconvolution', 'haematoxylin channel, smoothed', {hot});
+    F.arrow([[b.r + 4, CY], [TX.map - 4, CY]]);
+    const p = F.panel(300, CY + 68, 380, 96, hot);
+    F.zoom(b, p);
+    F.lines(p.x + 18, p.y + 26, ['optical density of each pixel; stain vectors', 'of the slide (Macenko); haematoxylin', 'concentration, Gaussian σ = 8 px'], {size: 12.5, anchor: 'start', lh: 21});
+  } else if (kind === 'oracle'){
+    F.arrow([[TX.in + TX.inS + 4, CY], [168, CY]]);
+    const t = F.img(172, CY - 38, 76, 76.4, 'tiles');
+    F.text(t.cx, CY + 58, 'all N tiles, 20×', {size: 12.5});
+    F.arrow([[t.r + 4, CY], [268, CY]]);
+    const e = F.block(272, CY - 30, 108, 60, c.v.encoder || 'encoder', '❄ frozen', {fill: DC.enc, size: 14, subColor: DC.frozen});
+    const tag = 'every tile encoded', tw_ = tw(tag, 12.5, true) + 18;
+    F.rect(t.x + 2, CY + 72, tw_, 22, {fill: '#fff', stroke: DC.align, sw: 1.6, rx: 4});
+    F.text(t.x + 2 + tw_ / 2, CY + 88, tag, {size: 12.5, bold: true, fill: DC.align});
+    F.arrow([[e.r + 4, CY], [400, CY]]);
+    drawFC(F, 404, CY, 'N', c.D, true);
+    F.arrow([[500, CY], [524, CY]]);
+    const att = {clam_mb: 'Gated attention per class', dsmil: 'Critical-tile attention', acmil: 'Gated attention ×5'}[c.head] || 'Gated attention';
+    const a = F.block(528, CY - 34, 252, 68, att, 'of the trained model, every tile', {hot});
+    F.arrow([[a.r + 4, CY], [TX.map - 4, CY]]);
+    F.mark(bx(TX.srcX - 4, CY - 70, a.r - TX.srcX + 12, 170), hot, 0);
+  } else {
+    const label = tr ? (c.train === 'random' ? ['no selector: no tile scores'] : c.train === 'baseline' ? ['no selector: every tile is read'] : ['no tile scores'])
+                     : c.src === 'grid' ? ['no tile scores: the tile positions alone'] : ['no tile scores'];
+    const b = F.faint(TX.srcX, CY - 60, TX.srcR - TX.srcX, 120, label);
+    F.mark(b, hot, 5);
+  }
+  return out;
+}
+function mapKind(c, tr){
+  if (tr) return c.train === 'ixtli' ? 'scores' : null;
+  return {selector: 'scores', hema: 'hema', attention: 'attn', grid: 'positions'}[c.src] || null;
+}
+function slotMap(F, c, g, tr){
+  const kind = mapKind(c, tr), CY = g.CY, x = TX.map, s = TX.mapS, y = CY - s / 2;
+  const grid = kind === 'scores' ? c.num(tr ? c.x.grid_size : c.sx.grid_size) || 336 : c.num(c.view.grid_size) || 336;
+  const drawn = !tr && kind === 'scores' && c.rule === 'sample';
+  const hot = F.slot('map', [kind, kind === 'scores' || kind === 'hema' ? grid : null, drawn]);
+  if (!kind){ const b = F.faint(x, y, s, s, ['no score', 'map']); F.mark(b, hot, 5); return b; }
+  const spec = {
+    scores: [drawn ? 'scoremap_drawn' : 'scoremap', 'Score map', 'one score per tile',
+             ['scores s', `${grid}×${grid}×1`, drawn ? 'cyan: the k tiles drawn' : `${TILES_N()} tiles in this slide`]],
+    hema: ['hema', 'Haematoxylin', 'one density per tile', ['density', `${grid}×${grid}×1`, 'violet: nuclei']],
+    attn: ['attnmap', 'Attention map', 'one value per tile', ['attention a', `${TILES_N()} tiles`, 'red: high attention']],
+    positions: ['branch3', 'Tile positions', 'no score', ['tile positions', `${TILES_N()} tiles`, '']],
+  }[kind];
+  const col = hot ? DC.purple : DC.ink;
+  F.text(x + s / 2, 130, spec[1], {size: 15.5, bold: true, under: true, fill: col});
+  F.text(x + s / 2, 149, spec[2], {size: 14, fill: col});
+  F.brace(x - 4, x + s + 4, 182, col);
+  const b = F.img(x, y, s, s, spec[0], hot);
+  F.lines(x + s / 2, CY + 78, spec[3], {size: 14, lh: 19, fill: col});
+  return b;
+}
+// The rule: its block, and its panel of three parts (bar charts, notes, tile maps).
+function ruleText(c, tr){
+  const b = c.budgets, top = c.topAll ? 'all' : c.kmax;
+  const sub = b === 'sandwich' ? `branch 1: ${c.kmin}, 2: random k, 3: ${top}` : b === 'fixed' ? `one branch of ${c.k} tiles`
+            : `one branch, k drawn on [${c.kmin}, ${c.kmax}]`;
+  if (tr) return {ixtli: [c.st ? 'Weighted sampling, straight-through' : 'Weighted sampling, relaxed', sub, c.nb],
+    random: ['Uniform sampling', sub, c.nb], baseline: ['Every tile', 'no selection: all N tiles, every step', 1]}[c.train] || null;
+  const T = c.num(c.sf.sample_temperature);
+  if (c.rule === 'sample') return ['Weighted sampling', {selector: `Gumbel top-k: k tiles ∝ softmax(s / T)${T !== null ? `, T = ${T}` : ''}`,
+    attention: 'Gumbel top-k: k tiles ∝ softmax(a)', hema: 'Gumbel top-k: k tiles ∝ density − minimum'}[c.src], 1];
+  return {topk: ['Top k', {selector: 'the k tiles of highest score', attention: 'the k tiles of highest attention',
+                           hema: 'the k tiles of highest density'}[c.src], 1],
+    random: ['Uniform sampling', 'k tiles at random, all equally likely', 1],
+    grid: ['Regular grid', 'one tile per cell of a lattice over the tissue', 1],
+    every: ['Every tile', 'no selection: all N tiles', 1]}[c.rule] || null;
+}
+function slotRule(F, c, g, tr){
+  const t = ruleText(c, tr), x = TX.RX, w = TX.RW, CY = g.CY;
+  const hot = F.slot('rule', t);
+  const hasMap = !!mapKind(c, tr);
+  // The score map, or the slot of the tile scores, leads to the rule.
+  const conn = F.slot('connRule', [!!t, hasMap]);
+  const path = [[TX.map + TX.mapS + 4, CY], [TX.bend, CY], [TX.bend, TX.ruleY + TX.ruleH / 2], [x - 4, TX.ruleY + TX.ruleH / 2]];
+  if (t && hasMap) F.arrow(path, {color: conn ? DC.purple : DC.ink});
+  else F.arrow(path, {color: DC.faint, dash: '5 4'});
+  const panel = bx(x, TX.panY, w, g.panB - TX.panY);
+  if (!t){
+    F.faint(x, TX.ruleY, w, TX.ruleH, ['no tiles chosen']);
+    F.faint(panel.x, panel.y, panel.w, panel.h, ['no rule: the classifier reads the thumbnail']);
+    F.mark(union(bx(x, TX.ruleY, w, TX.ruleH), panel), hot, 5);
+    return panel;
+  }
+  const b = F.block(x, TX.ruleY, w, TX.ruleH, t[0], t[1], {hot, copies: t[2], size: 16});
+  F.panel(panel.x, panel.y, panel.w, panel.h, false);
+  F.zoom(b, panel);
+  ruleBars(F, c, tr, x, TX.panY);
+  ruleNote(F, c, tr, x, TX.panY);
+  ruleMaps(F, c, tr, x, TX.panY);
+  return panel;
+}
+const flat = v => v.map(() => 0.5);
+function ruleBars(F, c, tr, x, y){
+  const blue = idx => BARS.s.map((_, i) => idx.includes(i) ? DC.blue : DC.bar);
+  let charts;
+  if (tr){
+    charts = {ixtli: [['scores s', BARS.s], ['sampling prob.', BARS.p],
+                      c.st ? ['hard draw w', BARS.wst, DC.brown] : ['relaxed draw w', BARS.w1, DC.brown, PICK.hard1]],
+      random: [null, ['equal probability', flat(BARS.s)], ['hard draw m', mask(PICK.hard1), DC.blue]],
+      baseline: [null, ['no selection', BARS.s.map(() => 1), DC.blue], ['w = 1 for all', BARS.s.map(() => 1), DC.blue]]}[c.train];
+  } else {
+    const sv = {selector: BARS.s, attention: BARS.att, hema: BARS.hema}[c.src] || BARS.s;
+    const st = {selector: 'scores s', attention: 'attention a', hema: 'density'}[c.src];
+    charts = {
+      sample: [[st, sv], [{selector: 'sampling prob.', attention: 'softmax(a)', hema: '∝ density − min.'}[c.src], BARS.p, blue(PICK.sample)],
+               ['k tiles drawn', mask(PICK.sample), DC.blue]],
+      topk: [[st, sv], ['the k highest', sv, blue(PICK.topk)], ['k tiles read', mask(PICK.topk), DC.blue]],
+      random: [null, ['equal probability', flat(BARS.s), blue(PICK.random)], ['k tiles drawn', mask(PICK.random), DC.blue]],
+      grid: [null, 'lattice', ['k tiles read', mask(PICK.grid), DC.blue]],
+      every: [null, ['no selection', BARS.s.map(() => 1), DC.blue], ['N tiles read', BARS.s.map(() => 1), DC.blue]],
+    }[c.rule];
+  }
+  const hot = F.slot('ruleBars', charts), at = F.o.length;
+  const xs = [x + 24, x + 157, x + 290], cw = 100, top = y + 44, h = 50;
+  charts.forEach((ch, i) => {
+    if (!ch) { F.faint(xs[i], top - 4, cw, h + 8, 'no scores', {size: 12}); }
+    else if (ch === 'lattice'){
+      F.text(xs[i] + cw / 2, top - 9, 'one tile per cell', {size: 12.5});
+      for (let r = 0; r < 3; r++) for (let q = 0; q < 4; q++){
+        F.rect(xs[i] + 6 + q * 22, top + r * 17, 22, 17, {stroke: '#8a919c', sw: 1});
+        F.circle(xs[i] + 6 + q * 22 + 8 + ((r + q) % 3) * 3, top + r * 17 + 8, 2.6, {fill: DC.blue});
+      }
+    } else F.bars(xs[i], top, cw, h, ch[1], {title: ch[0], color: ch[2] || DC.bar, frames: ch[3]});
+    if (i) F.text(xs[i] - 17, top + 32, '→', {size: 18});
+  });
+  F.mark(bx(x + 10, y + 16, TX.RW - 20, 86), hot, 0, at);
+}
+function ruleNote(F, c, tr, x, y){
+  let lines;
+  if (tr){
+    const relax = `${c.sinkhorn ? 'Sinkhorn' : 'closed-form'} soft top-k; τ from ${c.tau ?? '?'} to ${c.tauF ?? '?'}; T = ${c.T ?? 1}`;
+    lines = {ixtli: c.st ? ['straight-through: the hard draw forward, the relaxed', 'draw backward; new noise per branch', relax]
+                         : ['a relaxed draw favouring high scores; new noise', 'per branch; sum = k; frames: the hard draw', relax],
+      random: ['each branch draws its own tiles uniformly:', 'hard 0/1 masks, no scores, no gradient to a selector'],
+      baseline: ['no selection: every tile at every step; the cost', 'grows with the size of the slide']}[c.train];
+  } else {
+    const T = c.num(c.sf.sample_temperature);
+    lines = {sample: ['blue: the tiles drawn; a high score makes a tile likely,',
+                      c.src === 'selector' ? `not certain; prob. ∝ softmax(s / T), T = ${T ?? '?'}` : 'not certain'],
+      topk: ['blue: the k highest; the same k tiles at every', 'reading of the slide'],
+      random: ['every tile is equally likely; the draw ignores', 'what the slide shows'],
+      grid: ['a lattice of about k cells over the tissue, random', 'origin; the tile nearest each cell\'s centre'],
+      every: ['no selection: the cost grows with the size', 'of the slide']}[c.rule];
+  }
+  const hot = F.slot('ruleNote', lines), at = F.o.length;
+  F.lines(x + 24, y + 124, lines, {size: 12.5, anchor: 'start', fill: DC.grey, lh: 18});
+  F.mark(bx(x + 12, y + 110, TX.RW - 24, tr ? 58 : 40), hot, 0, at);
+}
+function ruleMaps(F, c, tr, x, y){
+  const P = (ASSETS.points || {});
+  if (!tr){
+    const word = {selector: 'score', attention: 'attention', hema: 'density'}[c.src];
+    const spec = {
+      sample: [c.src === 'selector' ? 'drawn' : `${c.src}_sample`, ['the k tiles drawn on this', 'slide: a random draw that', `favours high ${word === 'score' ? 'scores' : word};`, 'only these tiles are read', 'from the slide at 20×']],
+      topk: [`${c.src}_topk`, ['the k tiles of highest', `${word} on this slide;`, 'only these tiles are read', 'from the slide at 20×']],
+      random: ['random', ['k tiles drawn uniformly', 'on this slide; only these', 'tiles are read at 20×']],
+      grid: ['grid', ['one tile per lattice cell', 'on this slide; only these', 'tiles are read at 20×']],
+      every: ['branch3', ['every tile of this slide:', `${TILES_N()} tiles read at 20×`]],
+    }[c.rule];
+    const hot = F.slot('ruleMaps', spec), at = F.o.length;
+    const s = 132, mx = x + 24, my = y + 156;
+    if (['drawn', 'branch3'].includes(spec[0])) F.img(mx, my, s, s, spec[0]);
+    else F.dots(mx, my, s, P[spec[0]]);
+    if (c.rule === 'grid'){
+      const pts = P.grid || [], xs_ = pts.map(p => p[0]), ys_ = pts.map(p => p[1]);
+      const x0 = Math.min(...xs_), x1 = Math.max(...xs_), y0 = Math.min(...ys_), y1 = Math.max(...ys_);
+      for (let i = 0; i <= 8; i++){
+        F.line([[mx + (x0 + (x1 - x0) * i / 8) * s, my + y0 * s], [mx + (x0 + (x1 - x0) * i / 8) * s, my + y1 * s]], {stroke: '#7a8291', sw: 0.6});
+        F.line([[mx + x0 * s, my + (y0 + (y1 - y0) * i / 8) * s], [mx + x1 * s, my + (y0 + (y1 - y0) * i / 8) * s]], {stroke: '#7a8291', sw: 0.6});
+      }
+    }
+    F.lines(x + 174, y + 182, spec[1], {size: 13, anchor: 'start', lh: 21});
+    F.mark(bx(x + 12, y + 148, TX.RW - 24, 148), hot, 0, at);
+    return;
+  }
+  const kcol = (title, sub, key, cap, dots) => ({title, sub, key, cap, dots});
+  const ix = c.train === 'ixtli', all = kcol('branch 3', 'all tiles', 'branch3', `w = 1, ${TILES_N()} tiles`);
+  let cols;
+  if (c.train === 'baseline') cols = [null, kcol('every tile', `${TILES_N()} tiles`, 'branch3', 'w = 1 for every tile'), null];
+  else if (c.budgets === 'sandwich') cols = [
+    kcol('branch 1', `${c.kmin} tiles`, ix ? 'branch1' : 'uniform_4', '', !ix),
+    kcol('branch 2', `random k, ${c.kmin} to ${c.kmax}`, ix ? 'branch2' : 'uniform_16', 'here k = 16', !ix),
+    c.topAll ? all : kcol('branch 3', `${c.kmax} tiles`, ix ? 'drawn' : 'random', '', !ix)];
+  else if (c.budgets === 'fixed') cols = [null, kcol('one branch', `${c.k} tiles`, ix ? 'drawn' : 'random', '', !ix), null];
+  else cols = [null, kcol('one branch', `k drawn on [${c.kmin}, ${c.kmax}]`, ix ? 'branch2' : 'uniform_16', 'here k = 16', !ix), null];
+  const hot = F.slot('ruleMaps', cols), at = F.o.length;
+  const P_ = ASSETS.points || {}, s = 104, top = y + 226;
+  [x + 75, x + 208, x + 341].forEach((cx, i) => {
+    const k = cols[i];
+    if (!k){ F.faint(cx - s / 2, top, s, s, 'no branch', {size: 12}); return; }
+    F.text(cx, y + 194, k.title, {size: 15, bold: true});
+    F.text(cx, y + 213, k.sub, {size: 13});
+    if (k.dots) F.dots(cx - s / 2, top, s, P_[k.key]); else F.img(cx - s / 2, top, s, s, k.key);
+    if (k.cap) F.text(cx, top + s + 19, k.cap, {size: 12.5, fill: DC.grey});
+  });
+  F.mark(bx(x + 12, y + 176, TX.RW - 24, 178), hot, 0, at);
+}
+// Section (b): the tiles read, encoder, projection, aggregation, slide vector, classifier and,
+// in training, the loss; the connections from the rule; the detail panels.
+function titleB(c, tr){
+  if (tr){
+    if (c.train === 'baseline') return `(b) One training step: every tile, with the recipe of the ${c.name} paper`;
+    if (c.train === 'thumbnail') return '(b) One training step: the thumbnail alone, no tile';
+    return c.budgets === 'sandwich' ? '(b) One training step: the same slide through three branches'
+         : c.budgets === 'fixed' ? `(b) One training step: one branch of k = ${c.k} tiles`
+         : `(b) One training step: one branch, k drawn on [${c.kmin}, ${c.kmax}]`;
+  }
+  if (c.src === 'thumbnail') return '(b) No tile is read: the thumbnail features are classified';
+  if (c.src === 'attention') return '(b) The k tiles chosen are classified from the features computed in (a)';
+  return {sample: '(b) Only the k tiles drawn are read, encoded and classified',
+    topk: '(b) Only the k tiles of highest score are read, encoded and classified',
+    random: '(b) Only the k tiles drawn are read, encoded and classified',
+    grid: '(b) Only the k grid tiles are read, encoded and classified',
+    every: '(b) Every tile is read, encoded and classified'}[c.rule] || '(b) The tiles read are encoded and classified';
+}
+// A bag of features and, with the projection, the fully-connected layer to 512.
+function drawFC(F, x, cy, n, D, proj, hot){
+  const a = F.vStack(x, cy, 12, 78, 5);
+  F.text(a.x + 13, a.y - 8, `${n}×${D}`, {size: 13.5});
+  if (!proj){
+    F.faint(x + 60, cy - 39, 30, 78, '', {rx: 3});
+    F.text(x + 45, cy + 66, 'no projection', {size: 12, fill: DC.faintText, italic: true});
+    return bx(x, a.y - 22, 92, 140);
+  }
+  const b = F.vStack(x + 60, cy, 12, 60, 5);
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++)
+    F.line([[a.front.r, a.front.y + a.front.h * (i + 0.5) / 6], [b.back.x, b.back.y + b.back.h * (j + 0.5) / 5]], {stroke: '#a9bde6', sw: 0.7});
+  F.text(b.x + 14, b.y - 8, `${n}×512`, {size: 13.5});
+  F.text(x + 45, cy + 66, 'Fully-Connected', {size: 12, fill: hot ? DC.purple : DC.grey});
+  return bx(x, a.y - 22, 92, 140);
+}
+function sectionB(F, c, g, tr, src){
+  const cy = g.cy, thumb = c.head === 'thumbnail';
+  F.text(20, g.bTitle, titleB(c, tr), {size: 18, bold: true, anchor: 'start'});
+  // Tiles read, encoder, projection.
+  const tl = thumb ? null : (tr || c.rule === 'every') ? 'all N tiles, 20×' : c.src === 'attention' ? 'k tiles chosen' : 'k tiles, 20×';
+  let hot = F.slot('tiles', [tl]);
+  if (!tl) F.mark(F.faint(TX.tiles, cy - 38, TX.tilesS, 76, ['no tiles', 'read']), hot, 5);
+  else { F.img(TX.tiles, cy - 38, TX.tilesS, 76.4, 'tiles', hot); F.text(TX.tiles + 38, cy + 58, tl, {size: 13, fill: hot ? DC.purple : DC.ink}); }
+  const encSub = thumb ? null : !tr && c.src === 'attention' ? 'features from (a)' : '❄ frozen';
+  hot = F.slot('enc', [thumb ? null : c.v.encoder, encSub]);
+  if (thumb) F.mark(F.faint(TX.enc, cy - 30, TX.encW, 60, ['no tile', 'encoder']), hot, 5);
+  else F.block(TX.enc, cy - 30, TX.encW, 60, c.v.encoder, encSub, {fill: DC.enc, hot, subColor: DC.frozen,
+                size: tw(c.v.encoder, 14, true) > TX.encW - 10 ? 12.5 : 14});
+  const n = tl && tl.startsWith('all') ? 'N' : 'k';
+  hot = F.slot('fc', thumb ? null : [c.D, c.head !== 'dsmil']);
+  if (thumb) F.mark(F.faint(TX.fc, cy - 48, TX.fcR - TX.fc, 96, ['no', 'features']), hot, 5);
+  else F.mark(drawFC(F, TX.fc, cy, n, c.D, c.head !== 'dsmil', hot), hot, 4);
+  const link = thumb ? {color: DC.faint, dash: '4 3'} : {};
+  F.arrow([[TX.tiles + TX.tilesS + 4, cy], [TX.enc - 4, cy]], link);
+  F.arrow([[TX.enc + TX.encW + 4, cy], [TX.fc - 4, cy]], link);
+  F.arrow([[TX.fcR + 4, cy], [TX.a0 - 4, cy]], link);
+  // Aggregation, slide vector, classifier.
+  const inner = slotAgg(F, c, g, tr);
+  const outs = slotM(F, c, g, tr, src);
+  const net = slotNet(F, c, g, tr);
+  outs.forEach(y => F.arrow([[TX.m + 82, y], [TX.net - 4, cy + (y - cy) * 0.35]]));
+  // Connections from the rule.
+  if (tr){ connWeights(F, c, g, inner); connAlign(F, c, g); }
+  else { connTiles(F, c, g); connMask(F, c, g, inner); }
+  aggPanels(F, c, g, tr, inner);
+  if (tr) slotLoss(F, c, g, net);
+}
+
+// The aggregation: one region, the same frame and connection points for every model.
+function slotAgg(F, c, g, tr){
+  const cy = g.cy, top = g.aggTop, name = c.head === 'thumbnail' ? null : c.name;
+  // At inference CLAM-SB is ABMIL: the name alone differs, and the slot compares the network.
+  const hotName = F.slot('aggName', [tr ? name : c.head]);
+  const hot = F.slot('agg', [c.head]);
+  F.rect(TX.agg, top, TX.aggR - TX.agg, g.aggBot - top, {stroke: hot ? DC.purple : '#c3c8d1', sw: hot ? 2 : 1.3, dash: '6 4', rx: 12,
+         fill: hot ? '#fcf7fe' : 'none', back: true});
+  const label = name ? `aggregation: ${name}` : 'no aggregation';
+  F.text(TX.agg + 8, top - 8, label, {size: 12.5, bold: !!name, anchor: 'start', fill: hotName ? DC.purple : name ? DC.grey : DC.faintText});
+  const h = 68, y = cy - 34, B = (x, w, t, s, o = {}) => F.block(x, o.y || y, w, o.h || h, t, s, Object.assign({hot}, o));
+  const small = {y: cy - 28, h: 56, size: 13.5, subSize: 11.5};
+  const sel = tr ? {ixtli: 'selection', random: 'mask'}[c.train] : 'mask';
+  switch (c.head){
+    case 'thumbnail': {
+      F.text((TX.agg + TX.aggR) / 2, cy + 5, 'the thumbnail features go to the classifier', {size: 12.5, italic: true, fill: DC.faintText});
+      return {p1: null, p2: null, targets: []};
+    }
+    case 'clam_mb': {
+      const ga = B(TX.a0, 192, 'Gated attention', 'one row per class');
+      F.harrow(588, 636, cy, 'A');
+      const wa = B(640, 240, 'Weighted average', sel && c.train !== 'baseline' ? `per class, attention × ${sel}` : 'per class');
+      return {p1: ga, p2: wa, targets: [wa]};
+    }
+    case 'dsmil': {
+      const ic = B(TX.a0, 160, 'Instance classifier', 'a score per tile and class', small);
+      F.arrow([[ic.r + 4, cy], [568, cy]]);
+      const at = B(572, 140, 'Attention', 'to the critical tile', small);
+      F.arrow([[at.r + 4, cy], [728, cy]]);
+      const wa = B(732, 148, 'Weighted average', 'one vector per class', small);
+      F.arrow([[ic.cx, ic.b + 2], [ic.cx, cy + 51], [568, cy + 51]]);
+      B(572, 160, 'Max instance score', '', {y: cy + 38, h: 26, size: 12.5});
+      F.text(740, cy + 56, tr ? '→ second loss term' : '(training loss)', {size: 12, anchor: 'start', fill: DC.grey});
+      return {p1: ic, p2: at, targets: [wa, at]};
+    }
+    case 'acmil': {
+      const ga = B(TX.a0, 180, 'Gated attention', 'five branches', {y: cy - 26, h: 56, copies: 5});
+      F.harrow(600, 636, cy + 2, 'A');
+      const wa = B(640, 240, 'Weighted average', 'mean of the 5 softmaxes', {y: cy - 26, h: 56});
+      F.arrow([[ga.cx, ga.b + 2], [ga.cx, cy + 51], [636, cy + 51]]);
+      B(640, 240, 'branch classifiers ×5 (loss only)', '', {y: cy + 38, h: 26, size: 12.5});
+      return {p1: ga, p2: wa, targets: [wa]};
+    }
+    case 'transmil': {
+      const specs = [['Tokens', '+ class token'], ['Attention', 'layer 1'], ['PPEG', 'conv 7, 5, 3'], ['Attention', 'layer 2'], ['Class', 'token']];
+      const ws = specs.map(([t, s]) => Math.max(tw(t, 13, true), tw(s, 11.5)) + 14), gap = 16;
+      const f = (TX.a1 - TX.a0 - gap * (specs.length - 1)) / ws.reduce((a, b) => a + b, 0);
+      let x = TX.a0; const bs = specs.map(([t, s], i) => { const b = B(x, ws[i] * f, t, s, Object.assign({}, small, {size: 13})); x = b.r + gap; return b; });
+      bs.slice(1).forEach((b, i) => F.arrow([[bs[i].r + 3, cy], [b.x - 3, cy]], {head: 6.5}));
+      return {p1: bs[0], p2: bs[2], targets: [bs[0]]};
+    }
+    case 'dtfd_mil': {
+      const pb = B(TX.a0, 130, 'Pseudo-bags', '4, at random', small);
+      F.arrow([[pb.r + 4, cy], [542, cy]]);
+      const t1 = B(546, 140, 'Tier 1', 'attention per bag', small);
+      F.arrow([[t1.r + 4, cy], [704, cy]]);
+      const v = F.vStack(708, cy, 9, 36, 4);
+      F.text(v.cx, v.y - 7, '4×512', {size: 12});
+      F.arrow([[v.r + 3, cy], [756, cy]], {head: 6.5});
+      const t2 = B(760, 120, 'Tier 2', 'attention over 4', small);
+      return {p1: pb, p2: union(t1, t2), targets: [pb]};
+    }
+    default: {
+      const hs = F.slot('aggScore', [c.poolSel]) || hot;
+      const ga = c.poolSel ? F.faint(TX.a0, y, 192, h, ['gated attention,', 'not used to pool'])
+                           : B(TX.a0, 192, 'Gated attention', 'one value per tile');
+      F.mark(ga, c.poolSel && hs, 5);
+      F.harrow(588, 636, cy, c.poolSel ? '' : 'a', c.poolSel ? {color: DC.faint, dash: '4 3'} : {});
+      const sub = c.poolSel ? `exp(s) × ${sel || 'mask'}` : tr ? (sel ? `attention × ${sel}` : 'over every tile') : 'over the tiles read';
+      const wa = B(640, 240, 'Weighted average', sub, {hot: F.slot('aggWeights', [sub]) || hot});
+      const drop = tr && c.dropout > 0 ? `dropout ${c.dropout}` : null;
+      const hd = F.slot('drop', [drop]);
+      if (drop) F.tag(ga.cx, ga.b + 20, drop, hd ? DC.purple : DC.align);
+      return {p1: ga, p2: wa, targets: [wa]};
+    }
+  }
+}
+
+// Slide vector: one per branch in training.
+function slotM(F, c, g, tr, src){
+  const cy = g.cy, kind = {thumbnail: 'gap', transmil: 'cls', clam_mb: 'class', dsmil: 'B'}[c.head] || 'vec';
+  const nb = tr && c.train !== 'baseline' && c.train !== 'thumbnail' ? c.budgets : 'one';
+  const hot = F.slot('M', [kind, kind === 'class' || kind === 'B' ? c.classes.length : 0, tr ? nb : 'inference']);
+  const ys = tr ? [cy - 46, cy, cy + 46] : [cy];
+  const on = tr && nb === 'sandwich' ? [true, true, true] : tr ? [false, true, false] : [true];
+  const top = {gap: 'features', cls: 'class token', vec: 'M', class: 'M_c', B: 'B_c'}[kind];
+  const each = {gap: '512', cls: '512', vec: '512', class: 'C×512', B: `C×${c.D}`}[kind];
+  const outs = [];
+  ys.forEach((y, i) => {
+    if (!on[i]){ F.faint(TX.m, y - 9, 78, 18, '', {rx: 2}); return; }
+    if (!tr && (kind === 'class' || kind === 'B')){
+      const C = Math.min(c.classes.length, 5);
+      for (let j = C - 1; j >= 0; j--) F.vec(TX.m + j * 4, y - (C - 1) * 4.5 + j * 9, {});
+    } else F.vec(TX.m, y, {});
+    if (tr && nb === 'sandwich') F.text(TX.m + 1, y - 13, `${kind === 'vec' ? 'M' : top.replace('_c', '')}${i + 1}`, {size: 13, anchor: 'start'});
+    F.arrow([[TX.aggR - 12, cy], [TX.m - 4, y]]);
+    outs.push(y);
+  });
+  const col = hot ? DC.purple : DC.ink;
+  if (!tr) F.text(TX.m + 39, cy - 26 - (kind === 'class' || kind === 'B' ? 18 : 0), top, {size: 14, math: true, fill: col});
+  F.text(TX.m + 39, ys[ys.length - 1] + 30 + (!tr && (kind === 'class' || kind === 'B') ? 18 : 0), tr && nb === 'sandwich' ? `${each} each` : each, {size: 13, fill: col});
+  if (src && src.gap){
+    const p = src.gap;
+    F.arrow([[p.r + 4, g.CY], [852, g.CY], [852, cy], [TX.m - 4, cy]]);
+    F.text(858, (g.CY + cy) / 2, 'thumbnail features', {size: 12.5, anchor: 'start', italic: true, fill: DC.grey});
+  }
+  F.mark(bx(TX.m - 8, Math.min(...ys) - (tr ? 30 : 48), 96, Math.max(...ys) - Math.min(...ys) + (tr ? 70 : 88)), hot, 0);
+  return outs;
+}
+function slotNet(F, c, g, tr){
+  const per = tr && c.nb > 1 && ['ixtli', 'random'].includes(c.train) ? ', per branch' : '';
+  const C = c.classes.includes('⋮') ? 'C' : c.classes.length;
+  const spec = {clam_mb: ['Classifiers', '512 → 1 per class'], dsmil: ['Bag classifier', '1-D conv per class'],
+                acmil: ['Classifier', `slide, 512 → ${C}${per}`], dtfd_mil: ['Classifier', `512 → ${C}, tier 2${per}`]}[c.head]
+             || ['Classifier', `512 → ${C}${per}`];
+  const hot = F.slot('net', [spec[0], spec[1].replace(per, ''), c.classes]);
+  return drawNet(F, TX.net, g.cy, c.classes, {title: spec[0], sub: spec[1], hot});
+}
+
+// Connections at inference: the tiles read, and the mask into the aggregation.
+function connTiles(F, c, g){
+  const label = c.src === 'thumbnail' ? null : c.src === 'attention' ? 'the k tiles chosen'
+    : {sample: 'the k tiles drawn', random: 'the k tiles drawn', topk: 'the k tiles of highest score',
+       grid: 'the k grid tiles', every: 'all N tiles'}[c.rule];
+  const hot = F.slot('connTiles', [label]);
+  const col = !label ? (hot ? DC.pfaint : DC.faint) : hot ? DC.purple : DC.ink;
+  F.arrow([[TX.kx, g.panB], [TX.kx, g.yK], [12, g.yK], [12, g.cy], [TX.tiles - 4, g.cy]], {color: col, dash: label ? null : '5 4'});
+  F.text(TX.kx - 10, g.yK - 7, label || 'no tiles read', {size: 14, italic: true, anchor: 'end', fill: label ? (hot ? DC.purple : DC.grey) : hot ? DC.purple : DC.faintText});
+}
+// The mask or the weights, from their entry at the top of the aggregation to the blocks that
+// apply them: straight down into a block under the entry, along the top into the others.
+function weightTargets(F, inner, top, col, o = {}){
+  inner.targets.forEach(t => {
+    if (t.x < TX.wIn - 14 && t.r > TX.wIn + 14)
+      (o.xs || [TX.wIn]).forEach(x => F.arrow([[x, top], [x, t.y - 2]], {color: col, dash: o.dash, sw: o.sw}));
+    else F.arrow([[TX.wIn, top], [TX.wIn, top + 10], [t.cx, top + 10], [t.cx, t.y - 2]], {color: col, dash: o.dash, sw: o.sw});
+  });
+}
+function connMask(F, c, g, inner){
+  const on = c.src !== 'thumbnail' && c.rule !== 'every';
+  const label = on ? (c.poolSel ? 'mask m and scores s' : 'mask m') : c.src === 'thumbnail' ? 'no mask' : 'no mask: every tile';
+  const hot = F.slot('connMask', [label]);
+  const col = !on ? (hot ? DC.pfaint : DC.faint) : hot ? DC.purple : DC.blue, dash = on ? null : '5 4';
+  F.line([[TX.mx, g.panB], [TX.mx, g.yM], [TX.wIn, g.yM], [TX.wIn, g.aggTop]], {stroke: col, sw: 1.8, dash});
+  if (inner.targets.length) weightTargets(F, inner, g.aggTop, col, {dash});
+  F.text(TX.mx + 8, g.yM - 6, label, {size: 14, italic: true, anchor: 'start', fill: on || hot ? (hot ? DC.purple : col) : DC.faintText});
+}
+// Connections in training: the selection weights of the branches, and the alignment.
+function connWeights(F, c, g, inner){
+  const kind = {ixtli: 'w', random: 'm'}[c.train] || null;
+  const label = kind === 'w' ? (c.nb > 1 ? 'selection weights w of the 3 branches' : 'selection weights w')
+              : kind === 'm' ? (c.nb > 1 ? 'masks m of the 3 branches' : 'mask m')
+              : c.train === 'thumbnail' ? 'no tiles' : 'no selection weights: every tile';
+  const hot = F.slot('connW', [label, c.nb]);
+  const base = !kind ? (hot ? DC.pfaint : DC.faint) : hot ? DC.purple : kind === 'w' ? DC.brown : DC.blue;
+  const xs = [];
+  [0, 1, 2].forEach(i => {
+    const on = kind && (c.nb > 1 || i === 1), col = on ? base : hot ? DC.pfaint : DC.faint, xs_ = TX.kx + 24 - 12 * i, xd = TX.wIn - 12 + 12 * i;
+    F.line([[xs_, g.panB], [xs_, g.yW[i]], [xd, g.yW[i]], [xd, g.aggTop]], {stroke: col, sw: 1.8, dash: on ? null : '5 4'});
+    if (on) xs.push(xd);
+  });
+  if (inner.targets.length && kind) weightTargets(F, inner, g.aggTop, base, {xs});
+  F.text((TX.wIn + TX.kx) / 2 + 40, g.yW[0] - 8, label, {size: 14, fill: kind || hot ? (hot ? DC.purple : base) : DC.faintText, italic: !kind});
+}
+function connAlign(F, c, g){
+  const on = c.train === 'ixtli' && c.lambda > 0;
+  const label = on ? `attention alignment, λ = ${c.lambda}` : c.train === 'ixtli' ? 'no alignment (λ = 0)' : 'no alignment';
+  const hot = F.slot('connAlign', [label]);
+  const col = !on ? (hot ? DC.pfaint : DC.faint) : hot ? DC.purple : DC.align;
+  F.arrow([[TX.loss + TX.lossW + 2, g.cy], [TX.right, g.cy], [TX.right, g.yA], [TX.alignX, g.yA], [TX.alignX, g.CY + 30],
+           [TX.map + TX.mapS + 4, g.CY + 30]], {color: col, dash: '7 5', sw: on ? 2.2 : 1.6});
+  F.text(TX.right - 6, g.yA + 18, label, {size: 14, anchor: 'end', fill: on ? col : hot ? DC.purple : DC.faintText, italic: !on});
+}
+// Detail panels of the aggregation: P1 under its scoring block, P2 under its weighting block.
+const ONES = BARS.s.map(() => 1);
+// Charts "scores × weights = tile weights" in rows, one per branch, and lines of formulas.
+function weightRows(F, x, y, w, rows, o){
+  const one = rows.length === 1 && !rows[0].label, cw = one ? 128 : 88, ch = one ? 58 : 50;
+  const xs = one ? [x + w / 2 - 1.5 * cw - 40, x + w / 2 - cw / 2, x + w / 2 + cw / 2 + 40] : [x + 165, x + 292, x + 412];
+  const tops = one ? [y + 54] : [y + 62, y + 152, y + 242];
+  F.text(xs[0] + cw / 2, y + (one ? 42 : 40), o.aTitle, {size: 13, math: true});
+  F.text(xs[1] + cw / 2, y + (one ? 42 : 40), o.selTitle, {size: 13, math: true, fill: o.selColor === DC.brown ? DC.brown : DC.ink});
+  F.text(xs[2] + cw / 2, y + (one ? 42 : 40), 'tile weights', {size: 13});
+  rows.forEach((r, i) => {
+    const t = tops[one ? 0 : i];
+    if (!r){ F.faint(x + 18, t - 4, w - 36, ch + 8, 'no branch', {size: 12}); return; }
+    if (r.label) F.text(x + 18, t + ch / 2 + 5, r.label, {size: 12.5, bold: true, anchor: 'start'});
+    F.bars(xs[0], t, cw, ch, r.a, {color: r.aColor || DC.att});
+    F.text((xs[0] + cw + xs[1]) / 2, t + ch / 2 + 8, '×', {size: 22});
+    F.bars(xs[1], t, cw, ch, r.sel, {color: o.selColor, frames: r.frames});
+    F.text((xs[1] + cw + xs[2]) / 2, t + ch / 2 + 8, '=', {size: 22});
+    F.bars(xs[2], t, cw, ch, times(r.a, r.sel), {color: DC.dark});
+  });
+  return one ? y + 150 : y + 324;
+}
+function formulas(F, x, y, lines){
+  lines.forEach((l, i) => {
+    const s = typeof l === 'string' ? {t: l} : l;
+    F.text(x + 22, y + i * 26, s.t, {size: 13.5, math: true, anchor: 'start', fill: s.color || DC.ink});
+  });
+}
+// The rows of the training branches: their selection weights, or the inference mask.
+function selRows(c, tr, a, aColor){
+  const ones = ONES, w3 = c.topAll ? ones : BARS.w2.map((v, i) => Math.max(v, BARS.p[i]));
+  if (!tr) return [{a, aColor, sel: c.rule === 'every' ? ones : mask(PICK.sample)}];
+  if (c.train === 'baseline' || c.train === 'thumbnail') return [null, {label: 'every tile', a, aColor, sel: ones}, null];
+  const ix = c.train === 'ixtli', s1 = ix ? (c.st ? BARS.wst : BARS.w1) : mask(PICK.hard1), s2 = ix ? (c.st ? mask(PICK.hard2) : BARS.w2) : mask(PICK.hard2);
+  if (c.budgets === 'fixed') return [null, {label: `one branch: ${c.k}`, a, aColor, sel: s1}, null];
+  if (c.budgets === 'drawn') return [null, {label: 'one branch: k drawn', a, aColor, sel: s2}, null];
+  return [{label: `branch 1: ${c.kmin}`, a, aColor, sel: s1}, {label: 'branch 2: random k', a, aColor, sel: s2},
+          {label: `branch 3: ${c.topAll ? 'all' : c.kmax}`, a, aColor, sel: c.topAll ? ones : ix ? w3 : mask(PICK.hard2.concat([0, 5, 11]))}];
+}
+function aggPanels(F, c, g, tr, inner){
+  const [x1, w1] = g.P1, [x2, w2] = g.P2, y = g.pY, h = g.pH;
+  const ix = tr && c.train === 'ixtli', sel = !tr ? 'm' : {ixtli: 'w', random: 'm'}[c.train] || null;
+  const selTitle = !tr ? (c.rule === 'every' ? 'm = 1: every tile' : 'mask m') : sel === 'w' ? 'selection w' : sel === 'm' ? 'mask m' : 'w = 1';
+  const selColor = sel === 'w' ? DC.brown : DC.blue;
+  const inst = tr && ((['ixtli', 'random'].includes(c.train) && c.mu > 0) || (c.train === 'baseline' && ['abmil', 'clam_mb'].includes(c.head) && c.bagWeight !== null && c.bagWeight < 1));
+  const k8 = c.num(c.x.k_sample) || 8;
+  const p1sig = [c.head, c.poolSel, tr ? c.train : 'inference', ix && c.lambda > 0, inst, tr ? c.dropout : 0];
+  const p2sig = [c.head, c.poolSel, tr ? [c.train, c.budgets, c.topAll, c.st] : c.rule === 'every'];
+  const hot1 = F.slot('aggP1', p1sig), hot2 = F.slot('aggP2', p2sig);
+  if (!inner.p1){
+    F.mark(F.faint(x1, y, w1, h, 'no aggregation'), hot1, 5);
+    F.mark(F.faint(x2, y, w2, h, 'no tile weights'), hot2, 5);
+    return;
+  }
+  const P1 = F.panel(x1, y, w1, h, hot1), P2 = F.panel(x2, y, w2, h, hot2);
+  F.zoom(inner.p1, P1); F.zoom(inner.p2, P2);
+  const notes = (y0, extra) => {
+    const out = [].concat(extra || []);
+    if (ix && c.lambda > 0) out.push({t: c.head === 'abmil' ? 'branch 3: its attention is the alignment target'
+                                          : 'branch 3: the mean of its attentions is the', color: DC.align});
+    if (ix && c.lambda > 0 && c.head !== 'abmil') out.push({t: 'alignment target', color: DC.align});
+    if (inst) out.push('instance loss: the ' + k8 + ' tiles of highest and the ' + k8, `of lowest attention${ix ? ' (branch 3)' : ''} train an`, 'instance classifier of the slide\'s class');
+    if (tr && c.dropout > 0) out.push(`dropout ${c.dropout} after the projection and in`, 'the attention');
+    out.forEach((l, i) => { const s = typeof l === 'string' ? {t: l} : l;
+      F.text(x1 + 20, y0 + i * 20, s.t, {size: 12.5, anchor: 'start', math: true, fill: s.color || DC.ink}); });
+  };
+  const attBars = (yy, title) => F.bars(x1 + (w1 - 150) / 2, yy, 150, 50, BARS.att, {color: DC.att, title});
+  const rows = (a, aColor) => selRows(c, tr, a, aColor);
+  // The weights in the formulas: w or m, none when every tile counts alike.
+  const wsub = sel === 'w' ? 'w' : 'm', ws = (tr ? sel : c.rule !== 'every') ? wsub : null;
+  const soft = (e, i, j) => ws ? `exp(${e(i)})·${ws}_${i} / Σ_${j} exp(${e(j)})·${ws}_${j}` : `exp(${e(i)}) / Σ_${j} exp(${e(j)})`;
+  const once = tr && c.nb > 1 && ['ixtli', 'random'].includes(c.train) ? ['once per branch, each with its own ' + wsub] : [];
+  switch (c.head){
+    case 'clam_mb': {
+      F.text(x1 + 20, y + 28, 'tile → linear + ReLU → h', {size: 12.5, fill: DC.grey, anchor: 'start'});
+      drawGate(F, x1 + 22, y + 46, 'C scores');
+      const C = c.classes.filter(t => t !== '⋮'), shown = C.slice(0, C.length > 3 ? 2 : 3);
+      shown.forEach((cl, i) => { F.text(x1 + 90, y + 150 + i * 30, cl, {size: 12.5, bold: true, anchor: 'end'});
+        F.bars(x1 + 100, y + 134 + i * 30, 140, 20, BARS.att.map((v, j) => BARS.att[(j + 5 * i) % 16]), {color: DC.att}); });
+      if (C.length > 3) F.text(x1 + 170, y + 214, '⋮', {size: 15});
+      if (tr) notes(y + 252, ['one attention row per class']);
+      const yy = weightRows(F, x2, y, w2, rows(BARS.att), {aTitle: tr ? 'attention, class c' : 'attention of class c', selTitle, selColor});
+      formulas(F, x2, yy + (tr ? 6 : 0), [`α_{c,i} = ${soft(k => `a_{c,${k}}`, 'i', 'j')}`,
+                                          'M_c = Σ_i α_{c,i} h_i, read by classifier c'].concat(once));
+      return;
+    }
+    case 'dsmil': {
+      const cols = BARS.s.map((v, i) => i === 9 ? DC.align : PICK.sample.includes(i) || tr || c.rule === 'every' ? DC.bar : '#d9dde3');
+      F.bars(x1 + 30, y + 54, 150, 56, BARS.s, {color: cols, title: 'instance scores c_i, one class'});
+      F.lines(x1 + 200, y + 66, ['red: the critical', 'tile, the highest', ws ? `c_i + log ${ws}_i` : 'c_i'], {size: 12.5, anchor: 'start', math: true, lh: 19});
+      notes(y + 146, [`critical tile: the highest score among the tiles`, `${tr ? 'weighted by w' : 'read'}; its score enters the loss only`, '(BCE, weight 0.5), not the prediction']);
+      const yy = weightRows(F, x2, y, w2, rows(BARS.sim, '#8fa3c9'), {aTitle: tr ? 'similarity' : 'similarity to the critical tile', selTitle, selColor});
+      formulas(F, x2, yy + (tr ? 6 : 0), [`α_i = ${soft(k => `⟨q_${k}, q_c⟩ / √d`, 'i', 'j')}`,
+                                          `B_c = Σ_i α_i x_i; a 1-D conv over the C vectors gives the bag score`].concat(once));
+      return;
+    }
+    case 'acmil': {
+      F.text(x1 + 20, y + 28, 'tile → linear + ReLU → h', {size: 12.5, fill: DC.grey, anchor: 'start'});
+      drawGate(F, x1 + 22, y + 46, '5 scores');
+      [0, 1, 2, 3, 4].forEach(i => { F.text(x1 + 92, y + 142 + i * 17, `branch ${i + 1}`, {size: 11.5, anchor: 'end'});
+        F.bars(x1 + 100, y + 130 + i * 17, 130, 13, BARS.att.map((v, j) => BARS.att[(j + 3 * i) % 16]), {color: DC.att}); });
+      if (tr) notes(y + 252, ['training: 6 of the 10 highest tiles of each', 'branch masked at random; a diversity term', 'keeps the branches apart']);
+      const yy = weightRows(F, x2, y, w2, rows(BARS.att), {aTitle: tr ? 'mean attention' : 'mean attention, 5 branches', selTitle, selColor});
+      formulas(F, x2, yy + (tr ? 6 : 0), [`α_i = mean_t ${soft(k => `A_{t,${k}}`, 'i', 'j')}`,
+                                          'M = Σ_i α_i h_i; branch t pools with its own α_{t,i}'].concat(once));
+      return;
+    }
+    case 'transmil': {
+      const s = 13, gx = x1 + 52, gy = y + 46;
+      F.rect(gx - 26, gy, s, s, {fill: DC.small, stroke: DC.brown, sw: 1});
+      F.text(gx - 20, gy - 6, 'class', {size: 11, fill: DC.grey});
+      for (let r = 0; r < 8; r++) for (let q = 0; q < 8; q++) F.rect(gx + q * s, gy + r * s, s, s, {fill: DC.stack, stroke: DC.stackEdge, sw: 0.7});
+      F.lines(x1 + 180, y + 62, ['the k tiles read become', 'tokens on a √k × √k', 'square; the extra cells', 'repeat the first tokens'], {size: 12.5, anchor: 'start', lh: 19});
+      notes(y + 176, [tr ? 'trained on every tile; evaluated on any subset' : 'only the tiles read are tokens; the model', tr ? '' : 'takes no weights']);
+      [[7, 'conv 7×7'], [5, 'conv 5×5'], [3, 'conv 3×3']].forEach(([k, t], i) => {
+        const ox = x2 + 40 + i * 120, oy = y + 52, cs = 9;
+        for (let r = 0; r < 9; r++) for (let q = 0; q < 9; q++) F.rect(ox + q * cs, oy + r * cs, cs, cs, {fill: DC.stack, stroke: '#8193b8', sw: 0.5});
+        const o = (9 - k) / 2 * cs;
+        F.rect(ox + o, oy + o, k * cs, k * cs, {stroke: DC.align, sw: 1.8});
+        F.text(ox + 40, oy + 100, t, {size: 12.5});
+      });
+      F.text(x2 + 420, y + 96, '+ f', {size: 15});
+      formulas(F, x2, y + 172, ['PPEG: f + conv7(f) + conv5(f) + conv3(f), depthwise;', 'self-attention: exact softmax (the paper: Nyström)']);
+      return;
+    }
+    case 'dtfd_mil': {
+      const pal = ['#7393cc', '#e6a157', '#6aaa44', '#b07cc6'], order = [2, 0, 3, 1, 1, 2, 0, 3, 3, 1, 2, 0, 0, 3, 1, 2];
+      order.forEach((gidx, i) => F.rect(x1 + 30 + i * 19, y + 40, 15, 15, {fill: pal[gidx], stroke: DC.stackEdge, sw: 0.7}));
+      F.text(x1 + 30, y + 74, 'the tiles read, split at random into 4', {size: 12.5, anchor: 'start'});
+      pal.forEach((col, gidx) => { for (let j = 0; j < 4; j++) F.rect(x1 + 30 + gidx * 76 + j * 15, y + 92, 13, 13, {fill: col, stroke: DC.stackEdge, sw: 0.7}); });
+      notes(y + 140, ['pseudo-bags; at evaluation the split comes', 'from a fixed permutation']);
+      [0, 1, 2, 3].forEach(i => F.vec(x2 + 40, y + 52 + i * 26, {cells: 5, cw: 11, h: 14, fill: ['#c9d6ef', '#f4d4b4', '#cfe6c0', '#e3d2ec'][i]}));
+      F.text(x2 + 30, y + 34, 'tier 1: one vector per pseudo-bag', {size: 12.5, anchor: 'start'});
+      F.arrow([[x2 + 106, y + 91], [x2 + 160, y + 91]]);
+      F.bars(x2 + 170, y + 72, 80, 40, [.5, .9, .35, .7], {color: DC.att, title: 'tier-2 attention'});
+      F.arrow([[x2 + 262, y + 91], [x2 + 302, y + 91]]);
+      F.vec(x2 + 310, y + 91, {top: 'M', bottom: '512'});
+      formulas(F, x2, y + 172, ['tier 1: gated attention pools each pseudo-bag, and its', 'classifier learns the slide\'s label; tier 2 pools the 4']);
+      return;
+    }
+    default: {
+      F.text(x1 + 20, y + 28, 'tile → linear + ReLU → h', {size: 12.5, fill: DC.grey, anchor: 'start'});
+      drawGate(F, x1 + 22, y + 46);
+      if (tr){ attBars(y + 160, c.train === 'baseline' ? 'attention over every tile' : 'attention over all tiles');
+               notes(y + 250, c.poolSel ? ['the attention is computed but not used to', 'pool: exp(s)·w weights the tiles'] : ['one attention value per tile']); }
+      else notes(y + 158, c.poolSel ? ['the attention is computed but not used to', 'pool: exp(s)·m weights the tiles'] : ['one attention value per tile,', 'for the tiles read only']);
+      const a = c.poolSel ? BARS.s : BARS.att, aColor = c.poolSel ? DC.bar : DC.att;
+      const yy = weightRows(F, x2, y, w2, rows(a, aColor), {aTitle: c.poolSel ? 'scores s' : 'attention', selTitle, selColor});
+      const v = c.poolSel ? 's' : 'a';
+      const f = !tr ? (c.rule === 'every' ? [`tile weight α_i = exp(${v}_i) / Σ_j exp(${v}_j), over every tile`]
+                                          : [`tile weight α_i = exp(${v}_i)·m_i / Σ_j exp(${v}_j)·m_j`])
+                    : sel ? [`α_i = exp(${v}_i)·${sel}_i / Σ_j exp(${v}_j)·${sel}_j, summing to 1`]
+                          : [`α_i = exp(${v}_i) / Σ_j exp(${v}_j), over every tile`];
+      f.push(tr && sel && c.nb > 1 ? 'slide vector M_b = Σ_i α_i h_i, one per branch' : 'slide vector M = Σ_i α_i h_i');
+      if (ix) f.push({t: `the gradient reaches the U-Net through ${c.poolSel ? 'w and s' : 'w'}`, color: DC.brown});
+      if (tr && c.train === 'random') f.push({t: 'hard masks: no gradient to a selector', color: DC.grey});
+      formulas(F, x2, yy + (tr ? 6 : 0), f);
+    }
+  }
+}
+
+// The loss: its block and its panel (classification terms, alignment, instance loss, total).
+const OPTS = {adam: 'Adam', adamw: 'AdamW', lookahead_radam: 'Lookahead over RAdam', sgd: 'SGD'};
+function recipe(c){
+  const x = c.x, out = [];
+  if (c.train === 'thumbnail'){
+    out.push(`Adam, lr ${fmtNum(x.lr)}, batches of ${x.batch ?? '?'} thumbnails`);
+    out.push(`up to ${x.epochs ?? '?'} epochs; early stopping, patience ${x.patience ?? '?'}`);
+    return out;
+  }
+  let l1 = `${OPTS[x.optimizer] || x.optimizer || 'Adam'}, lr ${fmtNum(x.lr)}`;
+  if (Array.isArray(x.betas)) l1 += `, betas ${x.betas.join(', ')}`;
+  if (x.weight_decay !== undefined && x.weight_decay !== null) l1 += `, weight decay ${fmtNum(x.weight_decay)}`;
+  out.push(l1);
+  const l2 = [];
+  if (x.schedule === 'cosine') l2.push(`cosine schedule to ${fmtNum(x.min_lr ?? 0)}`);
+  if (x.schedule === 'step') l2.push(`lr × ${x.gamma} at epoch ${[].concat(x.milestones || []).join(', ')}`);
+  if (x.clip) l2.push(`gradients clipped at ${x.clip}`);
+  if (c.dropout > 0) l2.push(`dropout ${c.dropout}`);
+  if (l2.length) out.push(l2.join('; '));
+  out.push(`up to ${x.epochs ?? '?'} epochs; early stopping, patience ${x.patience ?? '?'}${x.stop_epoch ? `, from epoch ${x.stop_epoch}` : ''}`);
+  return out;
+}
+function lossTerms(c){
+  const bw = c.bagWeight !== null ? c.bagWeight : 0.7;
+  if (c.train === 'thumbnail') return [['', 'cross-entropy of the slide']];
+  if (c.train === 'baseline') return {
+    abmil: bw < 1 ? [[`${bw} ×`, 'bag cross-entropy']] : [['', 'cross-entropy of the slide']],
+    clam_mb: [[`${bw} ×`, 'bag cross-entropy']],
+    dsmil: [['0.5 ×', 'BCE of the bag score'], ['0.5 ×', 'BCE of the max instance score']],
+    acmil: [['', 'CE of the slide'], ['+', 'CE of the 5 branches'], ['+', 'diversity of the attentions']],
+    transmil: [['', 'cross-entropy of the slide']],
+    dtfd_mil: [['', 'tier 1: mean CE, 4 pseudo-bags'], ['+', 'tier 2: CE of the slide']]}[c.head];
+  return null;
+}
+function slotLoss(F, c, g, net){
+  const cy = g.cy, ce = {dsmil: 'DSMIL loss', acmil: 'ACMIL loss'}[c.head] || 'cross-entropy';
+  const branches = ['ixtli', 'random'].includes(c.train);
+  const bw = c.bagWeight !== null ? c.bagWeight : 0.7;
+  const inst = (branches && c.mu > 0) || (c.train === 'baseline' && ['abmil', 'clam_mb'].includes(c.head) && bw < 1);
+  const align = c.train === 'ixtli' && c.lambda > 0;
+  let sub;
+  if (branches){
+    const n = c.nb > 1 ? (ce === 'cross-entropy' ? '3 cross-entropies' : `3 ${ce}es`) : ce;
+    sub = [n].concat(align ? ['alignment'] : [], inst ? ['instance'] : []).join(' + ');
+    if (align && inst) sub = '3 CE + alignment + instance';
+  } else sub = {thumbnail: 'cross-entropy'}[c.train] || {abmil: inst ? 'bag CE + instance loss' : 'cross-entropy',
+    clam_mb: 'bag CE + instance loss', dsmil: 'BCE of the bag and the max', acmil: 'CE + branches + diversity',
+    transmil: 'cross-entropy', dtfd_mil: 'tier-1 and tier-2 CE'}[c.head];
+  const hot = F.slot('loss', [sub]);
+  const ys = branches && c.nb > 1 ? [cy - 12, cy, cy + 12] : [cy];
+  const x0 = Math.max(net.outR + 8, 1172);
+  ys.forEach(y => F.arrow([[x0, y], [TX.loss - 4, y]]));
+  F.text((x0 + TX.loss) / 2, cy - 22, 'ŷ', {size: 15});
+  const L = F.block(TX.loss, cy - 34, TX.lossW, 68, 'Loss', sub, {fill: DC.loss, hot});
+  // Panel: classification terms, alignment, instance loss, total, then the gradients or the recipe.
+  const [px, pw] = g.P3, py = g.pY, ph = g.pH, P = F.panel(px, py, pw, ph, false);
+  F.zoom(L, P);
+  const X = px + 352, plus = [X, py + 292];
+  const terms = lossTerms(c);
+  const hCE = F.slot('lossCE', branches ? [ce, c.budgets, c.topAll] : terms);
+  let at = F.o.length;
+  if (branches){
+    const rows = c.budgets === 'sandwich' ? [`k = ${c.kmin}`, 'k drawn', c.topAll ? 'all tiles' : `k = ${c.kmax}`]
+               : c.budgets === 'fixed' ? [null, `k = ${c.k}`, null] : [null, 'k drawn', null];
+    rows.forEach((r, i) => {
+      const yy = py + 46 + i * 44;
+      if (r === null){ F.faint(px + 18, yy - 18, 200, 26, 'no branch', {size: 11.5}); return; }
+      F.text(px + 22, yy, ce, {size: 13.5, anchor: 'start'});
+      F.text(px + 148, yy, r, {size: 13, anchor: 'start', fill: DC.grey});
+      F.line([[px + 222, yy - 5], [px + 238, py + 85]], {stroke: DC.ink, sw: 1.5});
+    });
+    F.circle(px + 262, py + 85, 23, {fill: '#fff', stroke: DC.ink, sw: 1.8});
+    F.text(px + 262, py + 89, 'mean', {size: 12});
+    F.arrow([[px + 286, py + 85], [px + 300, py + 85]], {head: 6.5});
+    F.text(px + 304, py + 90, 'classif.', {size: 13.5, anchor: 'start'});
+    if (ce !== 'cross-entropy') F.text(px + 22, py + 160, c.head === 'dsmil' ? 'per branch: 0.5 BCE(bag) + 0.5 BCE(max)' : 'per branch: CE + branch CE + diversity', {size: 12, anchor: 'start', fill: DC.grey});
+    F.line([[X, py + 98], [X, plus[1] - 14]], {stroke: DC.ink, sw: 1.6});
+  } else {
+    terms.forEach(([wt, s], i) => {
+      const yy = py + 46 + i * 36;
+      F.text(px + 22, yy, wt, {size: 13, anchor: 'start', fill: DC.grey});
+      const r = F.text(px + 62, yy, s, {size: 13.5, anchor: 'start'}).r;
+      F.line([[r + 8, yy - 5], [X, yy - 5]], {stroke: DC.ink, sw: 1.4});
+    });
+    F.line([[X, py + 41], [X, plus[1] - 14]], {stroke: DC.ink, sw: 1.6});
+  }
+  F.mark(bx(px + 12, py + 22, pw - 24, 148), hCE, 0, at);
+  // Instance loss: a term added to the classification.
+  const k8 = c.num(c.x.k_sample) || 8, mu = c.train === 'baseline' ? +(1 - bw).toFixed(2) : c.mu;
+  const hI = F.slot('lossInst', [inst, inst ? mu : 0]);
+  at = F.o.length;
+  if (inst){
+    const r = F.text(px + 22, py + 188, `+ instance loss ×${mu}: top and bottom ${k8} tiles`, {size: 12.5, anchor: 'start'}).r;
+    F.line([[r + 6, py + 184], [X, py + 184]], {stroke: DC.ink, sw: 1.4});
+  } else F.text(px + 22, py + 188, 'no instance loss', {size: 12, anchor: 'start', italic: true, fill: DC.faintText});
+  F.mark(bx(px + 12, py + 173, 300, 22), hI, 0, at);
+  // Alignment.
+  const hA = F.slot('lossAlign', [align, c.lambda]);
+  at = F.o.length;
+  if (align){
+    F.text(px + 22, py + 216, 'alignment: s imitates the attention', {size: 13, anchor: 'start', fill: DC.align});
+    F.text(px + 22, py + 235, 'a: whole-bag attention, detached; s: all tiles', {size: 12, anchor: 'start', fill: DC.align});
+    F.text(px + 22, py + 258, 'L = −Σ_i softmax(a)_i log softmax(s)_i', {size: 13, math: true, anchor: 'start', fill: DC.align});
+    F.line([[px + 200, py + 266], [px + 200, plus[1]], [X - 14, plus[1]]], {stroke: DC.align, sw: 1.6});
+    F.text(px + 280, plus[1] - 7, `×${c.lambda}`, {size: 13.5, fill: DC.align});
+  } else F.faint(px + 18, py + 204, 300, 58, c.train === 'ixtli' ? ['no alignment (λ = 0)'] : ['no alignment'], {size: 12});
+  F.mark(bx(px + 12, py + 200, 320, 70), hA, 0, at);
+  // Total.
+  F.circle(plus[0], plus[1], 14, {fill: '#fff', stroke: DC.ink, sw: 1.8});
+  F.text(plus[0], plus[1] + 7, '+', {size: 22});
+  F.arrow([[X, plus[1] + 15], [X, py + 320]], {head: 7});
+  const total = 'total loss = ' + (branches ? ['classification'].concat(align ? ['alignment'] : [], inst ? ['instance'] : []).join(' + ')
+                                            : c.train === 'thumbnail' ? 'cross-entropy' : inst ? 'bag + instance' : 'the model\'s loss');
+  const tw_ = tw(total, 13.5) + 22, hT = F.slot('lossTotal', [total]);
+  F.rect(X + 12 - tw_, py + 322, tw_, 28, {fill: hT ? DC.pfill : DC.total, stroke: hT ? DC.purple : DC.brown, sw: hT ? 2 : 1.4, rx: 5});
+  F.text(X + 12 - tw_ / 2, py + 341, total, {size: 13.5, fill: hT ? DC.purple : DC.ink});
+  // Gradients, or the recipe of the model's paper.
+  const lines = wrap(branches ? (c.train === 'ixtli'
+      ? ['attention and classifier: the classification terms', `U-Net: ${c.budgets === 'sandwich' ? (c.topAll ? 'CE 1 and 2' : 'CE 1, 2 and 3') : 'the CE'} (through w)${align ? ' and alignment' : ''}`]
+      : ['attention and classifier: the classification terms', 'no selector']) : recipe(c), 12.5, pw - 44);
+  const hN = F.slot('lossNote', lines);
+  at = F.o.length;
+  F.text(px + 22, py + 372, branches ? 'gradients reaching' : c.train === 'thumbnail' ? 'recipe' : 'recipe of the paper', {size: 13, bold: true, anchor: 'start', fill: DC.grey});
+  F.lines(px + 22, py + 390, lines, {size: 12.5, anchor: 'start', fill: DC.grey, lh: 16.5});
+  F.mark(bx(px + 12, py + 358, pw - 24, 20 + lines.length * 16.5), hN, 0, at);
+}
+
+// One figure; its slots are compared with those of the canonical curve.
+function drawFigure(c, tr, hot){
+  const F = new Fig(hot), g = geometry(tr);
+  F.text(20, 26, titleA(c, tr), {size: 18, bold: true, anchor: 'start'});
+  slotInput(F, c, g, tr);
+  const src = slotSource(F, c, g, tr);
+  slotMap(F, c, g, tr);
+  slotRule(F, c, g, tr);
+  sectionB(F, c, g, tr, src);
+  return F;
+}
+function figureSVG(d, ref, tr){
+  const c = figContext(d), mine = drawFigure(c, tr, new Set()).sigs, hot = new Set();
+  if (ref && ref !== d){
+    const theirs = drawFigure(figContext(ref), tr, new Set()).sigs;
+    new Set(Object.keys(mine).concat(Object.keys(theirs))).forEach(k => { if (mine[k] !== theirs[k]) hot.add(k); });
+  }
+  const g = geometry(tr);
+  return {svg: drawFigure(c, tr, hot).svg(FIGW, g.pY + g.pH + 14), hot};
+}
+// Caption of a figure: the components and settings that differ in it from the canonical curve.
+function figureCaption(d, ref, diffs, tr, hot){
+  if (d.canonical) return 'the canonical ixtli.';
+  if (!ref) return 'no canonical curve on this page to compare with.';
+  const fields = tr ? TRAINING_FIELDS : INFERENCE_FIELDS;
+  const sameNet = figContext(d).head === figContext(ref).head;
+  const list = [...diffs.entries()].filter(([f]) => fields.includes(f) && !(f === 'aggregation' && !tr && sameNet));
+  const val = s => s === NONE ? 'none' : s;
+  const say = ([f, [label, a, b]]) => f === 'training' ? `${esc(TRAINED[a] || a)} (ixtli: ${esc(TRAINED[b] || b)})`
+    : `${esc(label.charAt(0).toLowerCase() + label.slice(1))}: ${esc(val(a))} (ixtli: ${esc(val(b))})`;
+  if (list.length) return list.map(say).join('; ') + '.';
+  return hot.size ? 'differs from ixtli in the parts drawn in purple.' : 'same as ixtli.';
+}
+function diagram(d){
+  const v = d.v, ref = canonicalFor(d), diffs = differences(d, ref);
+  const part = tr => {
+    const f = figureSVG(d, ref, tr);
+    return `<div class="dfighead"><b>${tr ? 'Training' : 'Inference'}</b>: ${figureCaption(d, ref, diffs, tr, f.hot)}</div>
+      <div class="dscroll">${f.svg}</div>`;
+  };
+  const note = ref && !d.canonical
+    ? `<b>Purple</b>: the parts that differ from the canonical ixtli (${esc(ref.v.cohort)}, ${esc(ref.v.encoder)}); faint dashed outlines: parts that do not apply.`
+    : 'Faint dashed outlines: parts that do not apply.';
+  return `<div class="dcard"><div class="dtop"><div class="dname"><b>${esc(v.variant)}</b>
+      <span>· ${esc(v.aggregation)} · ${esc(trained(d))} · ${esc(tilesText(d))} · ${esc(v.cohort)} · ${esc(v.encoder)}</span></div>
+      <button class="x" onclick="closeDiagram()" title="close the figures">×</button></div>
+    <div class="dnote">${note}</div>${part(false)}${part(true)}</div>`;
+}
+function renderDiagram(scroll){
+  const el = document.getElementById('diagram');
+  if (!eyed || !has(eyed)){ eyed = null; el.hidden = true; el.innerHTML = ''; return; }
+  const left = [...el.querySelectorAll('.dscroll')].map(s => s.scrollLeft);
+  el.innerHTML = diagram(eyed);
+  el.hidden = false;
+  if (!scroll) el.querySelectorAll('.dscroll').forEach((s, i) => { s.scrollLeft = left[i] || 0; });
+  else el.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function renderTable(){
+  document.getElementById('nadded').textContent = items.length ? `plotted: ${items.length}` : 'plotted';
+  const rows = items.map((it, i) => {
+    const d = it.d, v = d.v, a = at64(d), e = every(d);
+    return `<tr class="${it.show ? '' : 'off'}">
+      <td class="ctl"><input type="color" value="${it.colour}" title="colour" oninput="setCol(${i}, this.value)"></td>
+      <td class="ctl"><input type="checkbox" ${it.show?'checked':''} title="show or hide" onchange="setShow(${i}, this.checked)"></td>
+      <td class="wide">${hy(v.aggregation)}${badge(d)}</td>
+      <td class="wide">${hy(v.training)}</td>
+      <td class="wide">${hy(v.cohort)}</td>
+      <td class="wide">${hy(v.encoder)}</td>
+      <td class="wide">${hy(v.scores)}</td>
+      <td class="wide">${hy(v.rule)}</td>
+      <td class="stack"><div>${esc(v.aggregation)}${badge(d)}</div>
+        <div class="sub">${esc(trained(d))} · ${esc(v.cohort)} · ${esc(v.encoder)}</div>
+        <div class="sub">${esc(tilesText(d))}</div>
+        <div>${esc(v.variant)}</div></td>
+      <td class="num" title="${a===null?'':a.toFixed(4)}">${fmt(a)}</td>
+      <td class="num" title="${e===null?'':e.toFixed(4)}">${fmt(e)}</td>
+      <td class="wide var">${hy(v.variant)}</td>
+      <td class="ctl end">${hasFigures(d) ? `<button class="eye${d === eyed ? ' on' : ''}" onclick="eye(${i})"
+        title="${d === eyed ? 'close the figures of this model' : 'draw the figures of this model at the end of the page'}">${EYE}</button>` : ''}
+        <button class="x" onclick="del(${i})" title="remove">×</button></td></tr>`;
+  }).join('');
+  document.getElementById('added').innerHTML = items.length ? `<table id="tbl"><thead><tr>
+      <th colspan="2"></th><th class="wide">${hy('Aggregation')}</th><th class="wide">Training</th>
+      <th class="wide">Cohort</th><th class="wide">Encoder</th><th class="wide">Selection scores</th>
+      <th class="wide">Sampling</th>
+      <th class="stack">Aggregation<br>training · cohort · encoder<br>selection scores → sampling<br>variant</th>
+      <th class="num" title="AUROC at k = 64">AUROC<br>k = 64</th>
+      <th class="num" title="AUROC with every tile">AUROC<br>all</th><th class="wide">Variant</th><th></th></tr></thead>
+      <tbody>${rows}</tbody></table>`
+    : '<div id="empty">Nothing plotted: set conditions above, press Search and add curves.</div>';
+}
+function render(){ renderTable(); renderQuery(); draw(); renderDiagram(); saveHash(); }
+
+// The table is kept in the link: key, colour and flags (h hidden, n no band, w thick).
+const enc = s => encodeURIComponent(s).replace(/%2F/g, '/');
+function saveHash(){
+  const h = '#c=' + items.map(it => enc(it.d.r.id) + ':' + it.d.strategy + ':' + it.colour.slice(1)
+    + (it.show ? '' : 'h') + (it.band === false ? 'n' : '') + (it.width ? 'w' : '')).join(',');
+  lastHash = h;
+  if (location.hash === h) return;
+  try { history.replaceState(null, '', h); } catch (e) { location.replace(h); }
+}
+function loadHash(){
+  if (!location.hash.startsWith('#c=')) return false;
+  items = [];
+  let lost = 0;
+  location.hash.slice(3).split(',').filter(Boolean).forEach(e => {
+    const p = e.split(':'), tail = p.pop(), strategy = p.pop();
+    let d = null;
+    try { d = p.length ? BYKEY.get(decodeURIComponent(p.join(':')) + ':' + strategy) : null; } catch (err) {}
+    if (!d || has(d)){ lost++; return; }
+    const colour = '#' + tail.slice(0, 6).toLowerCase(), flags = tail.slice(6);
+    const it = {d, colour:/^#[0-9a-f]{6}$/.test(colour) ? colour : nextColour(),
+                show:!flags.includes('h'), band:!flags.includes('n')};
+    if (flags.includes('w')) it.width = 4;
+    items.push(it);
+  });
+  msg(lost ? `${lost} curve${lost>1?'s':''} of this link ${lost>1?'are':'is'} not on this page` : '');
+  return true;
+}
+
+function spread(d){
+  const b = document.getElementById('band').value, s = series(d);
+  if (!s || b === 'none') return null;
+  const v = b === 'draws' ? s.draws : b === 'total' ? (s.total || s.folds) : s.folds;
+  return v && v.some(x => x > 0) ? v : null;
+}
+// Lines of the hover box of a curve: every component, the variant first.
+function hoverText(d){
+  return [`<b>${esc(d.v.variant)}</b>`, esc(d.v.aggregation), esc(trained(d)),
+          `${esc(d.v.cohort)} · ${esc(d.v.encoder)}`, esc(tilesText(d))].join('<br>');
+}
+function draw(){
+  const logx = document.getElementById('logx').checked, m = metric();
+  const ks = [...new Set(DATA.flatMap(d => d.k))].filter(k => k > 0).sort((a,b) => a-b);
+  const full = (ks.length ? Math.max(...ks) : 64) * 2, X = k => k === 0 ? full : k;
+  const shown = items.filter(i => i.show && series(i.d));
+  differ = new Set(Object.keys(PARTS).filter(c => new Set(shown.map(i => PARTS[c](i.d))).size > 1));
+  renderCommon(shown);
+  const traces = [], vals = [];
+  shown.filter(i => i.d.kind === 'curve').forEach(it => {
+    const d = it.d, s = series(d), c = it.colour;
+    const sd = it.band ? spread(d) : null;
+    if (sd){
+      traces.push({x:d.k.map(X).concat(d.k.map(X).slice().reverse()),
+        y:s.mean.map((a,j)=>a+sd[j]).concat(s.mean.map((a,j)=>a-sd[j]).reverse()),
+        fill:'toself', fillcolor:c+'26', line:{width:0}, hoverinfo:'skip', showlegend:false, type:'scatter'});
+      s.mean.forEach((a,j) => vals.push(a+sd[j], a-sd[j]));
+    }
+    s.mean.forEach(a => vals.push(a));
+    traces.push({x:d.k.map(X), y:s.mean, name:legendName(d), mode:'lines+markers',
+      line:{color:c, width:it.width || 2.4}, marker:{size:6}, type:'scatter', customdata:d.k.map(k => k===0?'all':k),
+      hovertemplate:`${hoverText(d)}<br>k=%{customdata} · ${METRICS[m]} %{y:.4f}<extra></extra>`});
+  });
+  // Every tile, classifiers that read no tile and competitors that set their own number of
+  // tiles: one value each, a horizontal line.
+  const bl = shown.filter(i => i.d.kind !== 'curve');
+  const level = it => series(it.d).mean[it.d.k.indexOf(0)];
+  bl.forEach(it => vals.push(level(it)));
+  const autoy = document.getElementById('autoy').checked;
+  let yr = null;
+  if (autoy && vals.length){
+    const lo = Math.min(...vals), hi = Math.max(...vals), pad = Math.max((hi-lo)*0.08, 0.004);
+    yr = [lo-pad, hi+pad];
+  }
+  const shapes = bl.map(it => ({type:'line', xref:'paper', x0:0, x1:1, y0:level(it), y1:level(it),
+    line:{color:it.colour, width:1.8, dash:it.d.kind === 'level' ? 'dot' : 'dash'}}));
+  // The label of each line sits on it, or lower where it would overlap the label above.
+  const span = yr ? yr[1] - yr[0]
+             : +document.getElementById('ymax').value - +document.getElementById('ymin').value;
+  const labelY = new Map();
+  let prev = Infinity;
+  bl.slice().sort((a, b) => level(b) - level(a)).forEach(it => {
+    prev = Math.min(level(it), prev - span * 0.04);
+    labelY.set(it, prev);
+  });
+  const anns = bl.map(it => ({xref:'paper', x:1, y:labelY.get(it), xanchor:'right', yanchor:'bottom',
+    text:esc(legendName(it.d)), showarrow:false, font:{size:10, color:it.colour},
+    hovertext:hoverText(it.d)}));
+  Plotly.react('plot', traces, {
+    height:plotHeight(), paper_bgcolor:'#0f1115', plot_bgcolor:'#12151b', font:{color:'#e6e9ef', size:12},
+    margin:{l:62, r:24, t:14, b:58 + legendHeight}, shapes, annotations:anns, hovermode:'closest',
+    // On a narrow screen the table under the plot is the legend.
+    showlegend:document.getElementById('plot').clientWidth >= 600,
+    legend:{orientation:'h', x:0, xanchor:'left', yref:'container', y:0, yanchor:'bottom', font:{size:11}},
+    xaxis:{title:'Tiles encoded per slide (k)', type:logx?'log':'linear',
+      ...(traces.length || !ks.length ? {autorange:'reversed'} : {range:logx
+        ? [Math.log10(full) + 0.08, Math.log10(ks[0]) - 0.08] : [full * 1.03, 0]}),
+      tickvals:[full].concat(ks), ticktext:['all'].concat(ks.map(String)), gridcolor:'#1e232c', zeroline:false},
+    yaxis:Object.assign({title:METRICS[m], gridcolor:'#1e232c', zeroline:false},
+      autoy ? (yr ? {range:yr} : {autorange:true})
+            : {range:[+document.getElementById('ymin').value, +document.getElementById('ymax').value]})
+  }, {responsive:true, displaylogo:false}).then(fitLegend);
+}
+// The legend sits at the bottom of the figure; the bottom margin keeps the axis title above it.
+function fitLegend(){
+  const gd = document.getElementById('plot'), g = gd.querySelector('.legend');
+  const h = g ? Math.ceil(g.getBBox().height) + 6 : 0;
+  if (Math.abs(h - legendHeight) > 2){
+    legendHeight = h;
+    Plotly.relayout(gd, {'margin.b': 58 + h, height:plotHeight()});
+  }
+}
+// Height of the figure that gives the plotting area the fixed aspect ratio: the width less
+// the side margins, times ASPECT, plus the top margin, the axis title and the legend.
+function plotHeight(){
+  const w = document.getElementById('plot').clientWidth || 800;
+  return Math.round(Math.max(w - 86, 200) * ASPECT) + 72 + legendHeight;
+}
+function togglePanel(){
+  document.body.classList.toggle('hidepanel');
+  const off = document.body.classList.contains('hidepanel');
+  document.getElementById('tog').textContent = off ? 'show panel' : 'hide panel';
+  requestAnimationFrame(draw);
+}
+addEventListener('resize', draw);
+addEventListener('hashchange', () => { if (location.hash !== lastHash && loadHash()) render(); });
+const present = new Set(DATA.flatMap(d => Object.keys(d.metrics)));
+document.getElementById('metric').innerHTML = Object.entries(METRICS).filter(([k]) => present.has(k))
+  .map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
+['ymin','ymax'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+  document.getElementById('autoy').checked = false; draw();
+}));
+document.querySelectorAll('.axes input').forEach(e => e.addEventListener('change', draw));
+['metric','band'].forEach(id => document.getElementById(id).addEventListener('change', draw));
+document.getElementById('sub').textContent =
+  `built __BUILT__ · ${RUNS.length} runs, ${DATA.length} curves, __FOLDS__ folds each` +
+  (SKIPPED.length ? ' · not shown (incomplete): ' + SKIPPED.join('; ') : '');
+if (OFFER.includes('cohort')) conds.push({f:'cohort', v:null});
+if (loadHash()) render(); else preset();
+</script></body></html>

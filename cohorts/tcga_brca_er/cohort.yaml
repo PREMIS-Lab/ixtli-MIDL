@@ -1,0 +1,31 @@
+# TCGA-BRCA estrogen receptor status: ER- (0) against ER+ (1).
+#
+# 1,049 labelled diagnostic slides of 990 patients (817 ER+, 232 ER-). labels.csv has
+# slide_id, label and case_id; splits/ holds ten folds grouped by patient and stratified by
+# label (scripts/make_splits.py). Features are CONCH v1.5 at 20x on 256 px tiles
+# without overlap (scripts/extract_features.sh), one TRIDENT .h5 per slide with the
+# features and the level-0 tile coordinates. Slides are the TCGA diagnostic SVS files,
+# named by slide id.
+name: tcga_brca_er
+classes: [ER-, ER+]
+labels: labels.csv
+splits: splits
+folds: 10
+features:
+  path: ${IXTLI_DATA}/tcga_brca/features_conch_v15/{slide_id}.h5
+  key: features
+  dim: 768
+slides:
+  wsi: ${IXTLI_DATA}/tcga_brca/slides/{slide_id}.svs
+baseline:                 # CLAM-SB recipe
+  lr: 1.0e-4
+  inst_loss: ce
+  subtyping: false
+competitors:              # inputs of the competitor methods (README, "Competitors")
+  features_10x: ${IXTLI_DATA}/tcga_brca/features_conch_v15_10x/{slide_id}.h5
+  features_5x: ${IXTLI_DATA}/tcga_brca/features_conch_v15_5x/{slide_id}.h5
+  images_1.25x: ${IXTLI_DATA}/tcga_brca/images_1.25x/{slide_id}.h5
+  tiles_20x: ${IXTLI_DATA}/tcga_brca/tiles_20x_224_jpeg/{slide_id}.h5
+  features_ctranspath: ${IXTLI_DATA}/tcga_brca/features_ctranspath_20x/{slide_id}.h5
+  hdmil:
+    mask_ratio: 0.7         # HDMIL's target keep rate for TCGA-BRCA

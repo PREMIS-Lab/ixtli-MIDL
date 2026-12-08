@@ -1,0 +1,16 @@
+# ubc_ocean with virchow2: a variant of ../cohort.yaml for the runs of the paper
+# that use other features or another baseline recipe (see the README).
+name: ubc_ocean_virchow2
+classes: [HGSC, LGSC, EC, CC, MC]
+labels: ${IXTLI_DATA}/ubc_ocean/labels.csv
+splits: ../splits
+features:
+  path: ${IXTLI_DATA}/ubc_ocean/features_virchow2/{slide_id}.h5
+  dim: 2560
+slides:
+  thumbnail: ${IXTLI_DATA}/ubc_ocean/train_thumbnails/{slide_id}_thumbnail.png
+  image: ${IXTLI_DATA}/ubc_ocean/train_images/{slide_id}.png
+baseline:
+  lr: 2.0e-4
+  inst_loss: svm
+  subtyping: true

@@ -1,0 +1,338 @@
+# Runs of the paper shown by the curve explorer (ixtli-site, scripts/deploy_site.sh):
+# ixtli and the full-bag MIL baselines on the four cohorts, all trained and evaluated with this
+# package. Each entry is an evaluation directory written by ixtli-evaluate; an entry not yet
+# evaluated is left out of the page. Paths use the output root of the runs. type is the
+# experiment type: Reference, Ablation, MIL head, Sensitivity, Full-bag baseline, Without tiles or
+# Competitor.
+# variant is what changes from the recipe of the run's model, empty for the recipe itself; the
+# page shows it after the model's name, which it reads from run.yaml (ABMIL, dropout 0.25).
+# label and method name the run here; the page describes each curve from run.yaml and the
+# strategy (aggregation, training, tile scores, rule).
+folds: 10
+# The canonical curve, named ixtli on the page: the strategy of the run directory, in its own
+# evaluation, for every cohort and encoder.
+canonical: {run: ixtli_temp05_seed32, strategy: selector_sample}   # recipe T = 0.5 (2026-10-02)
+runs:
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', label: ixtli, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'T = 1, reference of the ablations', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_temp05_seed32/evaluation', label: ixtli, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: '', type: Reference}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam/evaluation', label: CLAM-SB, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam/evaluation_selector-ixtli_seed32', label: CLAM-SB with the ixtli selector, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam/evaluation_selector-ixtli_temp05_seed32', label: CLAM-SB with the ixtli selector, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', label: ABMIL gated, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ABMIL gated, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil/evaluation', label: ABMIL gated with dropout 0.25, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ABMIL gated, variant: dropout 0.25, type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam_mb/evaluation', label: CLAM-MB, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: CLAM-MB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/dsmil/evaluation', label: DSMIL, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: DSMIL, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/acmil/evaluation', label: ACMIL, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ACMIL, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/transmil/evaluation', label: TransMIL, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: TransMIL, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/dtfd_mil/evaluation', label: DTFD-MIL, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: DTFD-MIL, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/ixtli_seed32/evaluation', label: ixtli, cohort: TCGA-RCC, encoder: CONCH v1.5, method: ixtli, variant: 'T = 1, reference of the ablations', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/ixtli_temp05_seed32/evaluation', label: ixtli, cohort: TCGA-RCC, encoder: CONCH v1.5, method: ixtli, variant: '', type: Reference}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/clam/evaluation', label: CLAM-SB, cohort: TCGA-RCC, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/clam/evaluation_selector-ixtli_seed32', label: CLAM-SB with the ixtli selector, cohort: TCGA-RCC, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/clam/evaluation_selector-ixtli_temp05_seed32', label: CLAM-SB with the ixtli selector, cohort: TCGA-RCC, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/abmil_nodropout/evaluation', label: ABMIL gated, cohort: TCGA-RCC, encoder: CONCH v1.5, method: ABMIL gated, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/clam_mb/evaluation', label: CLAM-MB, cohort: TCGA-RCC, encoder: CONCH v1.5, method: CLAM-MB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/dsmil/evaluation', label: DSMIL, cohort: TCGA-RCC, encoder: CONCH v1.5, method: DSMIL, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/acmil/evaluation', label: ACMIL, cohort: TCGA-RCC, encoder: CONCH v1.5, method: ACMIL, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/transmil/evaluation', label: TransMIL, cohort: TCGA-RCC, encoder: CONCH v1.5, method: TransMIL, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/dtfd_mil/evaluation', label: DTFD-MIL, cohort: TCGA-RCC, encoder: CONCH v1.5, method: DTFD-MIL, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/ixtli_seed32/evaluation', label: ixtli, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: ixtli, variant: 'T = 1, reference of the ablations', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/ixtli_temp05_seed32/evaluation', label: ixtli, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: ixtli, variant: '', type: Reference}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/clam/evaluation', label: CLAM-SB, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/clam/evaluation_selector-ixtli_seed32', label: CLAM-SB with the ixtli selector, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/clam/evaluation_selector-ixtli_temp05_seed32', label: CLAM-SB with the ixtli selector, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/abmil_nodropout/evaluation', label: ABMIL gated, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: ABMIL gated, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/clam_mb/evaluation', label: CLAM-MB, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: CLAM-MB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/dsmil/evaluation', label: DSMIL, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: DSMIL, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/acmil/evaluation', label: ACMIL, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: ACMIL, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/transmil/evaluation', label: TransMIL, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: TransMIL, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/dtfd_mil/evaluation', label: DTFD-MIL, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: DTFD-MIL, variant: '', type: Full-bag baseline}
+  # Stage 1 ablations on TCGA-BRCA ER
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_align0_seed32/evaluation', label: ixtli without alignment, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A1: alignment weight 0', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_kfixed_seed32/evaluation', label: 'ixtli, k = 64 only', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A2: one branch of 64 tiles, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_topmax_seed32/evaluation', label: 'ixtli, top branch of 64 tiles', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A2: k = 64 instead of the whole bag, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_kdrawn_seed32/evaluation', label: 'ixtli, one drawn budget', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A2: one budget drawn on [4, 64], no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_poolsel_seed32/evaluation', label: 'ixtli, pooling by the selector', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A5: weights from the selector scores, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_st_seed32/evaluation', label: 'ixtli, straight-through top-k', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A3: hard top-k in training', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_sinkhorn_seed32/evaluation', label: 'ixtli, Sinkhorn soft top-k', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A3: Sinkhorn solver', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_tau01_seed32/evaluation', label: 'ixtli, initial tau 0.1', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A3: tau 0.1 to 0.01', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_tau10_seed32/evaluation', label: 'ixtli, initial tau 1.0', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A3: tau 1.0 to 0.1', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_k16_seed32/evaluation', label: ixtli trained for 16 tiles, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A11: k = 16', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_k256_seed32/evaluation', label: ixtli trained for 256 tiles, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A11: k = 256', type: Ablation}
+  # Heads inside ixtli (A6), TCGA-BRCA ER
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_clamhead_seed32/evaluation', label: ixtli with the CLAM-SB head, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A6: instance loss 0.43 and dropout 0.25', type: MIL head}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_clust_seed32/evaluation', label: ixtli with the instance loss, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A6: instance loss 0.43', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_drop25_seed32/evaluation', label: ixtli with head dropout, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A6: dropout 0.25', type: Ablation}
+  # The instance loss of CLAM-SB inside ixtli on the other cohorts: the symmetric counterpart of
+  # CLAM-SB given the ixtli selector without retraining
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/ixtli_clust_seed32/evaluation', label: ixtli with the instance loss, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: ixtli, variant: 'A6: instance loss 0.43', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/ixtli_clust_seed32/evaluation', label: ixtli with the instance loss, cohort: TCGA-RCC, encoder: CONCH v1.5, method: ixtli, variant: 'A6: instance loss 0.43', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/ixtli_clust_seed32/evaluation', label: ixtli with the instance loss, cohort: CAMELYON17, encoder: CONCH v1.5, method: ixtli, variant: 'A6: instance loss 0.43', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/ixtli_seed32/evaluation', label: ixtli, cohort: CAMELYON17, encoder: CONCH v1.5, method: ixtli, variant: 'T = 1, reference of the ablations', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/ixtli_temp05_seed32/evaluation', label: ixtli, cohort: CAMELYON17, encoder: CONCH v1.5, method: ixtli, variant: '', type: Reference}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/abmil_nodropout/evaluation', label: ABMIL gated, cohort: CAMELYON17, encoder: CONCH v1.5, method: ABMIL gated, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/clam/evaluation', label: CLAM-SB, cohort: CAMELYON17, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/clam/evaluation_selector-ixtli_seed32', label: CLAM-SB with the ixtli selector, cohort: CAMELYON17, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/clam/evaluation_selector-ixtli_temp05_seed32', label: CLAM-SB with the ixtli selector, cohort: CAMELYON17, encoder: CONCH v1.5, method: CLAM-SB, variant: '', type: Full-bag baseline}
+  # Structural ablations on the other cohorts
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/ixtli_align0_seed32/evaluation', label: 'ixtli without alignment', cohort: TCGA-RCC, encoder: CONCH v1.5, method: ixtli, variant: 'A1: alignment weight 0', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/ixtli_kfixed_seed32/evaluation', label: 'ixtli, k = 64 only', cohort: TCGA-RCC, encoder: CONCH v1.5, method: ixtli, variant: 'A2: one branch of 64 tiles, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/ixtli_topmax_seed32/evaluation', label: 'ixtli, top branch of 64 tiles', cohort: TCGA-RCC, encoder: CONCH v1.5, method: ixtli, variant: 'A2: k = 64 instead of the whole bag, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/ixtli_kdrawn_seed32/evaluation', label: 'ixtli, one drawn budget', cohort: TCGA-RCC, encoder: CONCH v1.5, method: ixtli, variant: 'A2: one budget drawn on [4, 64], no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/ixtli_align0_seed32/evaluation', label: 'ixtli without alignment', cohort: UBC-OCEAN, encoder: CONCH v1.5, method: ixtli, variant: 'A1: alignment weight 0', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/ixtli_kfixed_seed32/evaluation', label: 'ixtli, k = 64 only', cohort: UBC-OCEAN, encoder: CONCH v1.5, method: ixtli, variant: 'A2: one branch of 64 tiles, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/ixtli_topmax_seed32/evaluation', label: 'ixtli, top branch of 64 tiles', cohort: UBC-OCEAN, encoder: CONCH v1.5, method: ixtli, variant: 'A2: k = 64 instead of the whole bag, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/ixtli_kdrawn_seed32/evaluation', label: 'ixtli, one drawn budget', cohort: UBC-OCEAN, encoder: CONCH v1.5, method: ixtli, variant: 'A2: one budget drawn on [4, 64], no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/ixtli_align0_seed32/evaluation', label: 'ixtli without alignment', cohort: CAMELYON17, encoder: CONCH v1.5, method: ixtli, variant: 'A1: alignment weight 0', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/ixtli_kfixed_seed32/evaluation', label: 'ixtli, k = 64 only', cohort: CAMELYON17, encoder: CONCH v1.5, method: ixtli, variant: 'A2: one branch of 64 tiles, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/ixtli_topmax_seed32/evaluation', label: 'ixtli, top branch of 64 tiles', cohort: CAMELYON17, encoder: CONCH v1.5, method: ixtli, variant: 'A2: k = 64 instead of the whole bag, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/ixtli_kdrawn_seed32/evaluation', label: 'ixtli, one drawn budget', cohort: CAMELYON17, encoder: CONCH v1.5, method: ixtli, variant: 'A2: one budget drawn on [4, 64], no alignment', type: Ablation}
+  # Encoders on TCGA-BRCA ER (A9)
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er_hoptimus0/ixtli_seed32/evaluation', label: ixtli, cohort: TCGA-BRCA ER, encoder: H-optimus-0, method: ixtli, variant: 'T = 1, reference of the ablations', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er_hoptimus0/ixtli_temp05_seed32/evaluation', label: ixtli, cohort: TCGA-BRCA ER, encoder: H-optimus-0, method: ixtli, variant: '', type: Reference}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er_hoptimus0/abmil_nodropout/evaluation', label: ABMIL gated, cohort: TCGA-BRCA ER, encoder: H-optimus-0, method: ABMIL gated, variant: '', type: Full-bag baseline}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er_virchow2/ixtli_seed32/evaluation', label: ixtli, cohort: TCGA-BRCA ER, encoder: Virchow2, method: ixtli, variant: 'T = 1, reference of the ablations', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er_virchow2/ixtli_temp05_seed32/evaluation', label: ixtli, cohort: TCGA-BRCA ER, encoder: Virchow2, method: ixtli, variant: '', type: Reference}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er_virchow2/abmil_nodropout/evaluation', label: ABMIL gated, cohort: TCGA-BRCA ER, encoder: Virchow2, method: ABMIL gated, variant: '', type: Full-bag baseline}
+  # Stage 1, TCGA-BRCA ER: without selector (A0), other heads inside ixtli (A6), sensitivity
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_noselector_seed32/evaluation', label: ixtli without selector, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: 'A0: tiles drawn uniformly at random, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_clammb_seed32/evaluation', label: 'ixtli, CLAM-MB head', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: A6, type: MIL head}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_dsmil_seed32/evaluation', label: 'ixtli, DSMIL head', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: A6, type: MIL head}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_acmil_seed32/evaluation', label: 'ixtli, ACMIL head', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: A6, type: MIL head}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_align03_seed32/evaluation', label: 'ixtli, alignment weight 0.3', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: λ = 0.3, type: Sensitivity}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_align3_seed32/evaluation', label: 'ixtli, alignment weight 3', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: λ = 3, type: Sensitivity}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_temp2_seed32/evaluation', label: 'ixtli, temperature 2', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: T = 2, type: Sensitivity}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_thumb512_seed32/evaluation', label: 'ixtli, thumbnail of 512 px', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: thumbnail of 512 px, type: Sensitivity}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_thumb2048_seed32/evaluation', label: 'ixtli, thumbnail of 2048 px', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ixtli, variant: thumbnail of 2048 px, type: Sensitivity}
+  # Thumbnail-only classifier, no tiles: one value, drawn as a horizontal line
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/thumbnail/evaluation', label: Thumbnail-only classifier, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: Thumbnail only, variant: '', type: Without tiles}
+  # Stage 2: without selector (A0) and the thumbnail-only classifier on the other cohorts
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/ixtli_noselector_seed32/evaluation', label: ixtli without selector, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: ixtli, variant: 'A0: tiles drawn uniformly at random, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/ubc_ocean/thumbnail/evaluation', label: Thumbnail-only classifier, cohort: UBC-OCEAN, encoder: CONCH v1.5, method: Thumbnail only, variant: '', type: Without tiles}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/ixtli_noselector_seed32/evaluation', label: ixtli without selector, cohort: TCGA-RCC, encoder: CONCH v1.5, method: ixtli, variant: 'A0: tiles drawn uniformly at random, no alignment', type: Ablation}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_rcc/thumbnail/evaluation', label: Thumbnail-only classifier, cohort: TCGA-RCC, encoder: CONCH v1.5, method: Thumbnail only, variant: '', type: Without tiles}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/ixtli_thumb2048_seed32/evaluation', label: 'ixtli, thumbnail of 2048 px', cohort: CAMELYON17, encoder: CONCH v1.5, method: ixtli, variant: thumbnail 2048 px, type: Sensitivity}
+  # Competitors with their published recipes on the same features and folds: ZoomMIL and HDMIL's
+  # threshold set their own number of tiles and LRMIL reads every 5x or 10x tile, so each is one
+  # value, a horizontal line; HDMIL's top k (our modification) is a curve over the budgets
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/zoommil_k16/evaluation', label: 'ZoomMIL, k = 16', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ZoomMIL, variant: 'k = 16', type: Competitor}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/zoommil_k4/evaluation', label: 'ZoomMIL, k = 4', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: ZoomMIL, variant: 'k = 4', type: Competitor}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/hdmil/evaluation', label: HDMIL, cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: HDMIL, variant: '', type: Competitor}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/lrmil/evaluation', label: 'LRMIL, slide-level distillation', cohort: TCGA-BRCA ER, encoder: CONCH v1.5, method: LRMIL, variant: slide-level distillation, type: Competitor}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/zoommil_k16/evaluation', label: 'ZoomMIL, k = 16', cohort: CAMELYON17, encoder: CONCH v1.5, method: ZoomMIL, variant: 'k = 16', type: Competitor}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/zoommil_k4/evaluation', label: 'ZoomMIL, k = 4', cohort: CAMELYON17, encoder: CONCH v1.5, method: ZoomMIL, variant: 'k = 4', type: Competitor}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/hdmil/evaluation', label: HDMIL, cohort: CAMELYON17, encoder: CONCH v1.5, method: HDMIL, variant: '', type: Competitor}
+  - {evaluation: '${IXTLI_OUTPUT}/camelyon17/lrmil/evaluation', label: 'LRMIL, slide-level distillation', cohort: CAMELYON17, encoder: CONCH v1.5, method: LRMIL, variant: slide-level distillation, type: Competitor}
+preset:
+  # The default view on TCGA-BRCA ER: ixtli, the full-bag ABMIL ceiling, the ixtli selector under
+  # another classifier (CLAM-SB), the other ways of choosing the same number of tiles for ABMIL
+  # (attention, haematoxylin, random), and the competitors as horizontal lines. width: line width; band: false hides the band.
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_temp05_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', strategy: random, kind: baseline, colour: '#c7ced8'}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam/evaluation_selector-ixtli_temp05_seed32', strategy: selector_sample, colour: '#4dd0e1', band: false}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', strategy: attention_sample, colour: '#ffb454', band: false}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', strategy: hema_sample, colour: '#b48cff', band: false}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', strategy: random, colour: '#8a9096', band: false}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/zoommil_k16/evaluation', strategy: zoommil, colour: '#4ecb8d'}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/hdmil/evaluation', strategy: hdmil_threshold, colour: '#ffd54f'}
+  - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/lrmil/evaluation', strategy: lrmil_5x, colour: '#90caf9'}
+views:
+  # Sets of curves suggested by a search, under the heading given by type. A view with cohorts is
+  # repeated for each cohort directory, {cohort} in the paths standing for it. Curves are listed
+  # like the preset; a curve not on the page is dropped, and so is a view whose first curve is
+  # dropped or that keeps fewer than two curves. The first curve is the reference (pink, thick,
+  # with its band), the others are drawn without bands and the every-tile lines in light grey.
+  - name: Every way of choosing tiles
+    type: Main comparison
+    cohorts: [tcga_brca_er, tcga_rcc, ubc_ocean, camelyon17, tcga_brca_er_hoptimus0, tcga_brca_er_virchow2]
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_temp05_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_temp05_seed32/evaluation', strategy: selector_topk, colour: '#c2185b', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: attention_sample, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: attention_topk, colour: '#c77c1e', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: hema_sample, colour: '#b48cff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: hema_topk, colour: '#7a52c7', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: grid, colour: '#4ecb8d', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: random, colour: '#8a9096', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', kind: baseline, colour: '#c7ced8'}
+  - name: ixtli against other ways of choosing tiles
+    type: Main comparison
+    cohorts: [tcga_brca_er, tcga_rcc, ubc_ocean, camelyon17, tcga_brca_er_hoptimus0, tcga_brca_er_virchow2]
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_temp05_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', kind: baseline, colour: '#c7ced8'}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: attention_sample, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: hema_sample, colour: '#b48cff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: random, colour: '#8a9096', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/zoommil_k16/evaluation', strategy: zoommil, colour: '#4ecb8d'}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/hdmil/evaluation', strategy: hdmil_threshold, colour: '#ffd54f'}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/lrmil/evaluation', strategy: lrmil_5x, colour: '#90caf9'}
+  - name: ixtli against the competitors
+    type: Main comparison
+    cohorts: [tcga_brca_er, camelyon17]
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_temp05_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', kind: baseline, colour: '#c7ced8'}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/zoommil_k16/evaluation', strategy: zoommil, colour: '#4ecb8d'}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/zoommil_k4/evaluation', strategy: zoommil, colour: '#2e9e6a'}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/hdmil/evaluation', strategy: hdmil_threshold, colour: '#ffd54f'}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/hdmil/evaluation', strategy: hdmil_topk, colour: '#e0a030', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/lrmil/evaluation', strategy: lrmil_5x, colour: '#90caf9'}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/lrmil/evaluation', strategy: lrmil_10x, colour: '#5c9bd6'}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/thumbnail/evaluation', strategy: thumbnail, colour: '#a1887f'}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: random, colour: '#8a9096', band: false}
+  - name: Selector or classifier (A7)
+    type: Main comparison
+    cohorts: [tcga_brca_er, tcga_rcc, ubc_ocean, camelyon17, tcga_brca_er_hoptimus0, tcga_brca_er_virchow2]
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_temp05_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_temp05_seed32/evaluation', strategy: random, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/clam/evaluation_selector-ixtli_temp05_seed32', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/clam/evaluation', strategy: random, colour: '#4ecb8d', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', kind: baseline, colour: '#c7ced8'}
+  - name: Draw or top k (A4)
+    type: Main comparison
+    cohorts: [tcga_brca_er, tcga_rcc, ubc_ocean, camelyon17, tcga_brca_er_hoptimus0, tcga_brca_er_virchow2]
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_temp05_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_temp05_seed32/evaluation', strategy: selector_topk, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: attention_sample, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', strategy: attention_topk, colour: '#4ecb8d', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', kind: baseline, colour: '#c7ced8'}
+  - name: Structure (A0–A2)
+    type: Ablations
+    cohorts: [tcga_brca_er, tcga_rcc, ubc_ocean, camelyon17]
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_align0_seed32/evaluation', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_kfixed_seed32/evaluation', strategy: selector_sample, colour: '#4ecb8d', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_topmax_seed32/evaluation', strategy: selector_sample, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_kdrawn_seed32/evaluation', strategy: selector_sample, colour: '#b48cff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_noselector_seed32/evaluation', strategy: random, colour: '#4dd0e1', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/abmil_nodropout/evaluation', kind: baseline, colour: '#c7ced8'}
+  - name: Relaxation (A3)
+    type: Ablations
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_st_seed32/evaluation', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_sinkhorn_seed32/evaluation', strategy: selector_sample, colour: '#4ecb8d', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_tau01_seed32/evaluation', strategy: selector_sample, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_tau10_seed32/evaluation', strategy: selector_sample, colour: '#b48cff', band: false}
+  - name: Pooling (A5)
+    type: Ablations
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_poolsel_seed32/evaluation', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', kind: baseline, colour: '#c7ced8'}
+  - name: Training budget (A11)
+    type: Ablations
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_k16_seed32/evaluation', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_k256_seed32/evaluation', strategy: selector_sample, colour: '#4ecb8d', band: false}
+  - name: Instance loss and dropout
+    type: Ablations
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_clust_seed32/evaluation', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_drop25_seed32/evaluation', strategy: selector_sample, colour: '#4ecb8d', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_clamhead_seed32/evaluation', strategy: selector_sample, colour: '#ffb454', band: false}
+  - name: MIL heads inside ixtli (A6)
+    type: MIL heads
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_clamhead_seed32/evaluation', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_clammb_seed32/evaluation', strategy: selector_sample, colour: '#4ecb8d', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_dsmil_seed32/evaluation', strategy: selector_sample, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_acmil_seed32/evaluation', strategy: selector_sample, colour: '#b48cff', band: false}
+  - name: 'ABMIL: ixtli against its full-bag version'
+    type: MIL heads
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', kind: baseline, colour: '#c7ced8'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', strategy: attention_sample, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', strategy: random, colour: '#8a9096', band: false}
+  - name: 'CLAM-SB: ixtli against its full-bag version'
+    type: MIL heads
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_clamhead_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam/evaluation', kind: baseline, colour: '#c7ced8'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam/evaluation', strategy: attention_sample, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam/evaluation', strategy: random, colour: '#8a9096', band: false}
+  - name: 'CLAM-SB: trained with the selector or given its tiles'
+    type: MIL heads
+    cohorts: [tcga_brca_er, ubc_ocean, tcga_rcc, camelyon17]
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/ixtli_clust_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/clam/evaluation_selector-ixtli_seed32', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/clam/evaluation', strategy: random, colour: '#8a9096', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/{cohort}/clam/evaluation', kind: baseline, colour: '#c7ced8'}
+  - name: 'CLAM-MB: ixtli against its full-bag version'
+    type: MIL heads
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_clammb_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam_mb/evaluation', kind: baseline, colour: '#c7ced8'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam_mb/evaluation', strategy: attention_sample, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam_mb/evaluation', strategy: random, colour: '#8a9096', band: false}
+  - name: 'DSMIL: ixtli against its full-bag version'
+    type: MIL heads
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_dsmil_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/dsmil/evaluation', kind: baseline, colour: '#c7ced8'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/dsmil/evaluation', strategy: attention_sample, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/dsmil/evaluation', strategy: random, colour: '#8a9096', band: false}
+  - name: 'ACMIL: ixtli against its full-bag version'
+    type: MIL heads
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_acmil_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/acmil/evaluation', kind: baseline, colour: '#c7ced8'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/acmil/evaluation', strategy: attention_sample, colour: '#ffb454', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/acmil/evaluation', strategy: random, colour: '#8a9096', band: false}
+  # The every-tile lines are the models compared here, so they get distinct colours.
+  - name: Full-bag MIL models
+    type: Full-bag baselines
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', kind: baseline, colour: '#6aa9ff'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam/evaluation', kind: baseline, colour: '#4ecb8d'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/clam_mb/evaluation', kind: baseline, colour: '#ffb454'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/dsmil/evaluation', kind: baseline, colour: '#b48cff'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/acmil/evaluation', kind: baseline, colour: '#4dd0e1'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/transmil/evaluation', kind: baseline, colour: '#ffd54f'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/dtfd_mil/evaluation', kind: baseline, colour: '#a1887f'}
+  - name: Without tiles
+    type: Full-bag baselines
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/thumbnail/evaluation', strategy: thumbnail, colour: '#ffb454'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', strategy: random, colour: '#8a9096', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', kind: baseline, colour: '#c7ced8'}
+  - name: Alignment weight λ
+    type: Sensitivity
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_align0_seed32/evaluation', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_align03_seed32/evaluation', strategy: selector_sample, colour: '#4ecb8d', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_align3_seed32/evaluation', strategy: selector_sample, colour: '#ffb454', band: false}
+  - name: Draw temperature T
+    type: Sensitivity
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_temp05_seed32/evaluation', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_temp2_seed32/evaluation', strategy: selector_sample, colour: '#4ecb8d', band: false}
+  - name: Thumbnail size
+    type: Sensitivity
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_thumb512_seed32/evaluation', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_thumb2048_seed32/evaluation', strategy: selector_sample, colour: '#4ecb8d', band: false}
+  # The every-tile line of each encoder is a light grey tinted like that encoder's ixtli curve.
+  - name: Encoders (A9)
+    type: Encoders
+    curves:
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/ixtli_temp05_seed32/evaluation', strategy: selector_sample, colour: '#ff6b8a', width: 4}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er_hoptimus0/ixtli_temp05_seed32/evaluation', strategy: selector_sample, colour: '#6aa9ff', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er_virchow2/ixtli_temp05_seed32/evaluation', strategy: selector_sample, colour: '#4ecb8d', band: false}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er/abmil_nodropout/evaluation', kind: baseline, colour: '#e2c6cc'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er_hoptimus0/abmil_nodropout/evaluation', kind: baseline, colour: '#b8cbe6'}
+      - {evaluation: '${IXTLI_OUTPUT}/tcga_brca_er_virchow2/abmil_nodropout/evaluation', kind: baseline, colour: '#b6dac7'}

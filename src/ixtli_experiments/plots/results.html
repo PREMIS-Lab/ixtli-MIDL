@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ixtli: every experiment</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#252a34;--txt:#e6e9ef;--dim:#9aa3b2;--acc:#6aa9ff;--best:#1f5e3a;--besttxt:#b9f3cf;--group:#1b1f27;--sub:#14171d;--ixtli:#ff6b8a;--pinbg:#13161c;--head:#111318}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+header{flex:none;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:18px;font-weight:600}
+header p{margin:4px 0 0;color:var(--dim);font-size:12px}
+header a{color:var(--acc)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+button{background:#1d2129;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+#count{color:var(--dim);font-size:12px;margin-left:auto}
+.best-key{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--best);vertical-align:-2px}
+#area{flex:1;min-height:0;position:relative}
+#wrap{position:absolute;inset:0;overflow:auto}
+#stick{position:absolute;left:0;top:0;z-index:5;display:none;overflow:hidden}
+#stick div{position:relative;padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px;font-weight:600;cursor:pointer;user-select:none}
+#stick .cohort{background:var(--group);font-size:13px;border-top:2px solid #3a4150}
+#stick .enc{background:var(--sub);color:var(--dim);padding-left:22px}
+#stick .head{background:var(--head);color:var(--dim);padding-left:40px;font-weight:500}
+table{border-collapse:separate;border-spacing:0;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left}
+thead th{position:sticky;z-index:2;background:var(--panel);color:var(--dim);font-weight:600;vertical-align:bottom;padding-right:4px}
+thead tr.mod th{top:0;height:24px;padding:3px 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--txt);border-bottom:1px solid var(--line);border-left:2px solid #3a4150}
+thead tr.mod th:first-child{border-left:none}
+thead tr.col th{top:24px;border-bottom:1px solid #3a4150}
+thead tr.col th.first{border-left:2px solid #3a4150}
+thead tr.col th.first:first-child{border-left:none}
+td.first{border-left:2px solid #2a3040}
+td.first:first-child{border-left:none}
+thead th.filtered{color:var(--acc)}
+th.num,td.num{text-align:right}
+.name{cursor:pointer;user-select:none}
+.name:hover{color:var(--txt)}
+.fb,.pb{background:none;border:none;color:var(--dim);padding:0 3px;font-size:11px;cursor:pointer;margin-left:2px}
+.fb:hover,.pb:hover{color:var(--txt)}
+th.filtered .fb{color:var(--acc)}
+th.pin .pb{color:var(--acc)}
+th.pin,td.pin{position:sticky;background:var(--pinbg)}
+thead th.pin{z-index:4;background:var(--panel)}
+td.pin{z-index:1}
+td.pinlast,th.pinlast{border-right:2px solid #3a4150}
+tr.g td{cursor:pointer;font-weight:600;user-select:none}
+tr.cohort td{background:var(--group);font-size:13px;border-top:2px solid #3a4150}
+tr.enc td{background:var(--sub);color:var(--dim);padding-left:22px}
+tr.head td{background:var(--head);color:var(--dim);padding-left:40px;font-weight:500}
+.tri{display:inline-block;width:14px;color:var(--dim)}
+tr.g .lab{position:sticky;left:8px}
+tr.enc .lab{left:22px}
+tr.head .lab{left:40px}
+tr.row:hover td{background:#1a1e26}
+td.best{background:var(--best);color:var(--besttxt);font-weight:600}
+td.empty{color:#4a5160}
+.n{color:var(--dim);font-weight:400;margin-left:6px}
+.badge{display:inline-block;margin-left:5px;padding:0 6px;border-radius:9px;border:1px solid var(--ixtli);color:var(--ixtli);font-size:10px;font-weight:600;line-height:14px;vertical-align:1px}
+#menu{position:fixed;z-index:10;background:var(--panel);border:1px solid #3a4150;border-radius:8px;padding:8px;min-width:220px;max-width:360px;box-shadow:0 6px 24px #0009;font-size:12px}
+#menu .mh{font-weight:600;margin-bottom:6px}
+#menu input[type=search],#menu input[type=number]{width:100%;background:#0c0e12;color:var(--txt);border:1px solid var(--line);border-radius:5px;padding:4px 6px;font-size:12px;margin:2px 0 6px}
+#menu .mb{display:flex;gap:6px;margin-bottom:6px}
+#menu .ml{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+#menu .ml label{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+#menu .ml label .n{margin-left:auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>ixtli: every experiment</h1>
+  <p>One row per experiment: a trained model evaluated with one way of choosing tiles. Test AUROC, mean of the ten folds, one column per number of tiles. <span class="best-key"></span> best value of its cohort and encoder in that column. In a column name: click to sort, ▾ to filter, pin to keep it at the left. <span class="badge">ixtli</span> marks the combination the page calls ixtli. Built __BUILT__.</p>
+  <div class="bar">
+    <a href="index.html">← Degradation curves</a>
+    <a href="__CSV__" download>Download CSV</a>
+    <button onclick="setAll(true)">Expand all</button>
+    <button onclick="setAll(false)">Collapse all</button>
+    <button onclick="clearFilters()">Clear filters</button>
+    <button onclick="unpinAll()">Unpin all</button>
+    <span id="count"></span>
+  </div>
+</header>
+<div id="area"><div id="wrap"><table id="t"></table></div><div id="stick"></div></div>
+<div id="menu" hidden></div>
+<script>
+const COLUMNS = __COLUMNS__, ROWS = __ROWS__, COHORTS = __COHORTS__, ENCODERS = __ENCODERS__,
+      HEADS = __HEADS__, CANON = new Set(__CANONICAL__);
+// The columns by module of the model, with the name and the meaning of each.
+const MODULES = [
+  ['', {experiment: ['Experiment', 'Number of the experiment; it stays the same when the table is rebuilt']}],
+  ['Tile selection', {
+    thumbnail_px: ['Thumbnail px', 'Side of the thumbnail the U-Net reads'],
+    scores_predicted_by: ['Scores predicted by', 'Network that predicts the selection scores from a low-resolution view: the U-Net from the thumbnail, or HDMIL’s LIPN from the 1.25x view of each tile; empty when the model has none'],
+    score_grid: ['Score map px', 'Side of the score map, one score per tile'],
+    selection_scores: ['Selection scores', 'Scores the k tiles are chosen from at test time: the score map s of the U-Net, the attention a of the MIL head (which needs every tile encoded), the haematoxylin density of the thumbnail, or none'],
+    sampling: ['Sampling', 'How the k tiles are chosen from the selection scores at test time'],
+    sample_T: ['Sampling T', 'Temperature of the weighted sampling: k tiles drawn without replacement with probability ∝ softmax(s / T)'],
+    tile_magnification: ['Tile magnification', 'Magnification of the tiles the head reads; with arrows, the magnifications a slide passes through before them'],
+    tiles_kept: ['Tiles kept (mean)', 'Mean number of tiles per slide kept by the method’s own rule, when the rule sets the number'],
+  }],
+  ['MIL head', {
+    aggregation: ['Aggregation', 'How the head combines the tiles read into the slide vector; with a selection, the weights are restricted to the tiles chosen'],
+  }],
+  ['Training', {
+    training: ['Training', 'together with the U-Net: head and U-Net trained in one stage on the tiles the U-Net selects; random tiles, no U-Net: the same training with tiles drawn uniformly; together with its selection: ZoomMIL trained end to end through its zoom; every tile: trained on the whole bag; every tile, then its 1.25x selector distilled: HDMIL; thumbnail only: no tiles'],
+    branches: ['Branches', 'Budgets each training slide passes through: three branches (k_min tiles, a drawn k, the top branch), one branch with a drawn k, or one branch with k'],
+    k: ['k', 'Tiles of the one training branch of “one branch, k”'],
+    k_min: ['k_min', 'Lower end of the drawn k, and the tiles of the first of three branches'],
+    k_max: ['k_max', 'Upper end of the drawn k'],
+    top_branch: ['Top branch', 'Third of three branches: the whole bag or k_max tiles'],
+    validation_tiles: ['Validation tiles', 'Tiles each validation slide is classified from when the checkpoint is chosen'],
+    relaxed_topk: ['Relaxed top-k', 'Relaxation of the top-k in training: soft weights from the optimal-transport top-k in closed form or by Sinkhorn iterations, a hard top-k with straight-through gradients, or the perturbed top-k of ZoomMIL (mean of the top-k of Gaussian perturbations)'],
+    tau_start: ['τ start', 'Relaxation temperature at the first epoch'],
+    tau_end: ['τ end', 'Relaxation temperature at the last epoch'],
+    alignment_lambda: ['Alignment λ', 'Weight of the alignment term: the score map s imitates the attention a of the whole bag'],
+    instance_loss_ratio: ['Instance loss ratio', 'Weight of the instance (clustering) loss of CLAM relative to the bag loss; CLAM’s bag weight 0.7 gives 0.43'],
+    dropout: ['Dropout', 'Dropout of the head'],
+    optimizer: ['Optimizer', 'Optimizer'],
+    lr: ['LR', 'Learning rate'],
+    weight_decay: ['Weight decay', 'Weight decay'],
+    epochs_max: ['Max epochs', 'Maximum number of epochs'],
+    patience: ['Patience', 'Epochs without improvement before stopping'],
+  }],
+  ['Test AUROC by number of tiles', {auroc_all: ['all tiles', 'AUROC with every tile'],
+                                     auroc_rule: ['kept by its rule', 'AUROC with the tiles the method’s own rule keeps (mean number in Tiles kept)']}],
+];
+const META = Object.assign({}, ...MODULES.map(m => m[1]));
+// Fixed orders of the categorical columns, for sorting and the filter lists.
+const ORDER = {
+  training: ['together with the U-Net', 'random tiles, no U-Net', 'together with its selection', 'every tile', 'every tile, then its 1.25x selector distilled', 'thumbnail only'],
+  selection_scores: ['score map s of the U-Net', 'attention a of the MIL head, every tile encoded', 'haematoxylin density of the thumbnail', 'none'],
+  sampling: ['weighted sampling', 'top k', 'uniform sampling', 'regular grid', 'every tile', 'no tiles'],
+  branches: ['three branches', 'one branch, drawn k', 'one branch, k'],
+  relaxed_topk: ['closed-form soft top-k', 'Sinkhorn soft top-k', 'straight-through', 'perturbed top-k'],
+  tile_magnification: ['20x', '5x', '5x → 10x → 20x', '1.25x → 20x'],
+};
+const ci = Object.fromEntries(COLUMNS.map((c, i) => [c, i]));
+const SHOW = COLUMNS.filter(c => c !== 'cohort' && c !== 'encoder' && c !== 'mil_head');
+const AUROC = SHOW.filter(c => c.startsWith('auroc_'));
+const isA = c => c.startsWith('auroc_');
+const label = c => (META[c] || [isA(c) ? `${c.slice(6)} tiles` : c])[0];
+const title = c => (META[c] || [, isA(c) ? `AUROC with ${c.slice(6)} tiles` : c])[1];
+const moduleOf = c => isA(c) ? MODULES[MODULES.length - 1][0] : (MODULES.find(m => c in m[1]) || [''])[0];
+const empty = v => v === null || v === undefined || v === '';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+function fmt(c, v){
+  if (empty(v)) return '';
+  if (isA(c)) return (+v).toFixed(3);
+  if (typeof v === 'number') return Number.isInteger(v) ? String(v) : String(+v.toPrecision(6));
+  return String(v);
+}
+function num(x){ const n = parseFloat(x); return x !== '' && !isNaN(n) && isFinite(n) ? n : null; }
+// Order of two values of a column: the fixed order of the column, numbers, then text; empty last.
+function cmpValues(c, a, b){
+  if (a === '') return b === '' ? 0 : 1;
+  if (b === '') return -1;
+  if (ORDER[c]){ const o = ORDER[c], i = o.indexOf(a), j = o.indexOf(b); if (i >= 0 || j >= 0) return (i < 0 ? o.length : i) - (j < 0 ? o.length : j); }
+  const x = num(a), y = num(b);
+  return x !== null && y !== null ? x - y : String(a).localeCompare(String(b), undefined, {numeric: true});
+}
+
+// Groups: one per cohort and encoder, each split by MIL head, in the order of the page.
+const HEAD_LIST = HEADS.concat([...new Set(ROWS.map(r => r[ci.mil_head]))].filter(h => !HEADS.includes(h)));
+const groups = [];
+for (const co of COHORTS) for (const en of ENCODERS){
+  const rows = ROWS.map((r, i) => i).filter(i => ROWS[i][ci.cohort] === co && ROWS[i][ci.encoder] === en);
+  if (!rows.length) continue;
+  const key = co + '|' + en;
+  const heads = HEAD_LIST.map(hd => ({head: hd, key: key + '|' + hd, rows: rows.filter(i => ROWS[i][ci.mil_head] === hd)}))
+                         .filter(x => x.rows.length);
+  groups.push({cohort: co, encoder: en, key, rows, heads});
+}
+// Best value of each group in every AUROC column, over all its rows.
+const best = {};
+for (const g of groups){
+  best[g.key] = {};
+  for (const c of AUROC){
+    if (c === 'auroc_rule') continue;     // one rule per method: nothing to compare
+    let m = null;
+    for (const i of g.rows){ const v = ROWS[i][ci[c]]; if (!empty(v) && (m === null || +v > m)) m = +v; }
+    best[g.key][c] = m;
+  }
+}
+// Distinct values of each column, with counts, for the filters.
+const values = {};
+for (const c of SHOW){
+  if (isA(c)) continue;
+  const s = new Map();
+  for (const r of ROWS){ const f = fmt(c, r[ci[c]]); s.set(f, (s.get(f) || 0) + 1); }
+  values[c] = [...s.entries()].sort((a, b) => cmpValues(c, a[0], b[0]));
+}
+
+const open = {};                 // cohort, encoder or MIL head key -> shown
+let filters = {};                // column -> {set: Set of shown values} or {min: number}
+let sort = {c: null, dir: 1};    // null: AUROC at 64 tiles, highest first
+let pins = [];                   // columns kept at the left, in the order they were pinned
+let rowMeta = [], headerRow = {}; // per body row its level (0 cohort … 3 experiment) and keys; key -> row
+// At first the cohorts and the MIL heads are closed; an open cohort shows its encoders open.
+function initialOpen(){
+  for (const co of COHORTS) open[co] = false;
+  for (const g of groups){ open[g.key] = true; for (const s of g.heads) open[s.key] = false; }
+}
+initialOpen();
+
+function visible(i){
+  const r = ROWS[i];
+  for (const c in filters){
+    const f = filters[c], v = r[ci[c]];
+    if (f.min !== undefined){ if (empty(v) || +v < f.min) return false; }
+    else if (!f.set.has(fmt(c, v))) return false;
+  }
+  return true;
+}
+function cmpCol(c, dir, a, b){
+  const x = ROWS[a][ci[c]], y = ROWS[b][ci[c]];
+  if (empty(x) && empty(y)) return 0;
+  if (empty(x)) return 1;
+  if (empty(y)) return -1;
+  return cmpValues(c, fmt(c, x), fmt(c, y)) * dir;
+}
+// The chosen column, then AUROC at 64 tiles (every tile for the rows without it), highest first.
+function cmpRows(a, b){
+  const d = sort.c ? cmpCol(sort.c, sort.dir, a, b) : 0;
+  if (d) return d;
+  const k = i => { const v = ROWS[i][ci.auroc_64]; return empty(v) ? ROWS[i][ci.auroc_all] : v; };
+  const x = k(a), y = k(b);
+  return (empty(y) ? -1 : +y) - (empty(x) ? -1 : +x);
+}
+// The pinned columns first, then the others in the order of the modules.
+const shownColumns = () => pins.concat(SHOW.filter(c => !pins.includes(c)));
+function render(){
+  const cols = shownColumns(), ncol = cols.length, np = pins.length;
+  let h = '<thead><tr class="mod">';
+  if (np) h += `<th colspan="${np}" class="pin pinlast">Pinned</th>`;
+  for (const [name, mcols] of MODULES){
+    const n = cols.filter((c, j) => j >= np && (name.startsWith('Test AUROC') ? isA(c) : c in mcols)).length;
+    if (n) h += `<th colspan="${n}">${esc(name)}</th>`;
+  }
+  const cellClass = (c, j) => {
+    const pinned = j < np, first = !pinned && (j === np || moduleOf(c) !== moduleOf(cols[j - 1]));
+    return [isA(c) ? 'num' : '', pinned ? 'pin' : '', j === np - 1 ? 'pinlast' : '', first ? 'first' : ''].filter(Boolean).join(' ');
+  };
+  h += '</tr><tr class="col">' + cols.map((c, j) => {
+    const f = c in filters, s = sort.c === c, pinned = j < np;
+    return `<th class="${cellClass(c, j)}${f ? ' filtered' : ''}" data-c="${c}" title="${esc(title(c))}">` +
+      `<span class="name" data-c="${c}">${esc(label(c))}${s ? (sort.dir < 0 ? ' ▼' : ' ▲') : ''}</span>` +
+      `<button class="fb" data-c="${c}" title="filter this column">${f ? '●' : '▾'}</button>` +
+      `<button class="pb" data-c="${c}" title="${pinned ? 'unpin this column' : 'pin this column to the left'}">${pinned ? 'unpin' : 'pin'}</button></th>`;
+  }).join('') + '</tr></thead><tbody>';
+  let shown = 0, lastCohort = null;
+  rowMeta = []; headerRow = {};
+  const header = (lvl, m) => { headerRow[[m.co, m.g, m.s][lvl]] = rowMeta.length; rowMeta.push({lvl, ...m}); };
+  for (const g of groups){
+    const vis = g.rows.filter(visible);
+    shown += vis.length;
+    if (g.cohort !== lastCohort){
+      lastCohort = g.cohort;
+      header(0, {co: g.cohort});
+      h += `<tr class="g cohort" data-key="${esc(g.cohort)}"><td colspan="${ncol}"><span class="lab"><span class="tri">${open[g.cohort] ? '▾' : '▸'}</span>${esc(g.cohort)}</span></td></tr>`;
+    }
+    if (!open[g.cohort]) continue;
+    header(1, {co: g.cohort, g: g.key});
+    h += `<tr class="g enc" data-key="${esc(g.key)}"><td colspan="${ncol}"><span class="lab"><span class="tri">${open[g.key] ? '▾' : '▸'}</span>${esc(g.encoder)}</span></td></tr>`;
+    if (!open[g.key]) continue;
+    for (const s of g.heads){
+      const sv = s.rows.filter(visible);
+      header(2, {co: g.cohort, g: g.key, s: s.key});
+      h += `<tr class="g head" data-key="${esc(s.key)}"><td colspan="${ncol}"><span class="lab"><span class="tri">${open[s.key] ? '▾' : '▸'}</span>${esc(s.head)}</span></td></tr>`;
+      if (!open[s.key]) continue;
+      for (const i of sv.sort(cmpRows)){
+        const r = ROWS[i];
+        rowMeta.push({lvl: 3, co: g.cohort, g: g.key, s: s.key});
+        h += '<tr class="row">' + cols.map((c, j) => {
+          const v = r[ci[c]], a = isA(c);
+          const isBest = a && !empty(v) && +v === best[g.key][c];
+          const cls = [cellClass(c, j), isBest ? 'best' : '', empty(v) ? 'empty' : ''].filter(Boolean).join(' ');
+          return `<td class="${cls}"${j < np ? ` data-c="${c}"` : ''}>${esc(fmt(c, v))}${j === 0 && CANON.has(i) ? '<span class="badge">ixtli</span>' : ''}</td>`;
+        }).join('') + '</tr>';
+      }
+    }
+  }
+  document.getElementById('t').innerHTML = h + '</tbody>';
+  placePins();
+  updateStick();
+  const nf = Object.keys(filters).length;
+  document.getElementById('count').textContent =
+    nf ? `${shown} of ${ROWS.length} experiments shown · ${nf} filter${nf > 1 ? 's' : ''}` : '';
+  saveHash();
+}
+// Each pinned column sticks at the left edge of the previous one.
+function placePins(){
+  const t = document.getElementById('t');
+  let left = 0;
+  for (const c of pins){
+    const th = t.querySelector(`thead tr.col th[data-c="${c}"]`);
+    if (!th) continue;
+    t.querySelectorAll(`[data-c="${c}"]`).forEach(e => { e.style.left = left + 'px'; });
+    left += th.getBoundingClientRect().width;
+  }
+  const mod = t.querySelector('thead tr.mod th.pin');
+  if (mod) mod.style.left = '0px';
+}
+// The cohort, encoder and MIL head of the rows at the top of the view stay below the column
+// names while scrolling; the next header of the same level pushes them up.
+const LEVELS = ['cohort', 'enc', 'head'], KEYS = ['co', 'g', 's'];
+let stuck = '';
+function updateStick(){
+  const wrap = document.getElementById('wrap'), st = document.getElementById('stick'), t = document.getElementById('t');
+  const rows = t.tBodies.length ? t.tBodies[0].rows : [], th = t.tHead.offsetHeight, y0 = wrap.scrollTop + th;
+  const rowAt = y => {                       // last row starting at or above y
+    if (!rows.length || rows[0].offsetTop > y) return -1;
+    let lo = 0, hi = rows.length - 1;
+    while (lo < hi){ const m = (lo + hi + 1) >> 1; if (rows[m].offsetTop <= y) lo = m; else hi = m - 1; }
+    return lo;
+  };
+  const shown = [];
+  let y = y0;
+  for (let lvl = 0; lvl < 3; lvl++){
+    const i = rowAt(y);
+    if (i < 0) break;
+    const m = rowMeta[i];
+    if (m.lvl < lvl || (lvl && m[KEYS[lvl - 1]] !== shown[lvl - 1].key)) break;
+    const key = m[KEYS[lvl]], hi = headerRow[key];
+    if (rows[hi].offsetTop >= y) break;      // its own header is in view
+    shown.push({key, row: hi});
+    y += rows[hi].offsetHeight;
+  }
+  if (!shown.length){ st.style.display = 'none'; stuck = ''; return; }
+  let push = null;                           // the next header of a shown level pushes that level up
+  for (let j = rowAt(y0) + 1; j < rows.length && rows[j].offsetTop < y; j++)
+    if (rowMeta[j].lvl < shown.length && !shown.some(x => x.row === j)){ push = {lvl: rowMeta[j].lvl, d: rows[j].offsetTop - y}; break; }
+  const sig = shown.map(x => x.key + (open[x.key] ? '+' : '-')).join('\n') + rows.length;
+  if (sig !== stuck){
+    stuck = sig;
+    st.innerHTML = shown.map((x, lvl) => `<div class="${LEVELS[lvl]}" data-key="${esc(x.key)}">${rows[x.row].cells[0].innerHTML}</div>`).join('');
+  }
+  st.style.display = 'block';
+  st.style.width = wrap.clientWidth + 'px';
+  st.style.top = th + 'px';
+  [...st.children].forEach((d, lvl) => {
+    const p = push && lvl >= push.lvl;
+    d.style.transform = p ? `translateY(${push.d}px)` : '';
+    d.style.zIndex = p ? 0 : 1;
+  });
+}
+// A header clicked in the stuck band opens or closes and stays where it was shown.
+document.getElementById('stick').addEventListener('click', e => {
+  const d = e.target.closest('[data-key]');
+  if (!d) return;
+  const key = d.dataset.key, above = [...d.parentNode.children].indexOf(d);
+  open[key] = !open[key];
+  render();
+  const t = document.getElementById('t'), rows = t.tBodies[0].rows, i = headerRow[key];
+  const m = rowMeta[i];
+  let h = 0;
+  for (let lvl = 0; lvl < above; lvl++) h += rows[headerRow[m[KEYS[lvl]]]].offsetHeight;
+  document.getElementById('wrap').scrollTop = rows[i].offsetTop - t.tHead.offsetHeight - h;
+});
+let stickFrame = 0;
+document.getElementById('wrap').addEventListener('scroll', () => {
+  if (!stickFrame) stickFrame = requestAnimationFrame(() => { stickFrame = 0; updateStick(); });
+});
+function sortBy(c){
+  sort = sort.c === c ? {c, dir: -sort.dir} : {c, dir: isA(c) ? -1 : 1};
+  render();
+}
+function togglePin(c){
+  pins = pins.includes(c) ? pins.filter(x => x !== c) : pins.concat(c);
+  render();
+}
+function unpinAll(){ pins = []; render(); }
+function setAll(v){
+  if (!v) initialOpen();
+  else for (const k of [...COHORTS, ...groups.flatMap(g => [g.key, ...g.heads.map(s => s.key)])]) open[k] = true;
+  render();
+}
+function clearFilters(){ filters = {}; closeMenu(); render(); }
+// The pinned columns and the sort are kept in the link.
+function saveHash(){
+  const parts = [];
+  if (pins.length) parts.push('pin=' + pins.join(','));
+  if (sort.c) parts.push(`sort=${sort.c}:${sort.dir}`);
+  const h = parts.length ? '#' + parts.join('&') : '';
+  if (location.hash !== h) history.replaceState(null, '', h || location.pathname);
+}
+function loadHash(){
+  for (const part of location.hash.slice(1).split('&')){
+    const [k, v] = part.split('=');
+    if (k === 'pin') pins = v.split(',').filter(c => SHOW.includes(c));
+    if (k === 'sort'){ const [c, d] = v.split(':'); if (SHOW.includes(c)) sort = {c, dir: +d < 0 ? -1 : 1}; }
+  }
+}
+
+// The filter menu of one column: a list of its values to tick, or a lowest AUROC to show.
+function openMenu(c, btn){
+  const m = document.getElementById('menu');
+  if (m.dataset.c === c && !m.hidden){ closeMenu(); return; }
+  m.dataset.c = c;
+  const r = btn.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(r.left, innerWidth - 370)) + 'px';
+  m.style.top = (r.bottom + 4) + 'px';
+  if (isA(c)){
+    const f = filters[c];
+    m.innerHTML = `<div class="mh">${esc(label(c))}</div><label>show AUROC at least` +
+      `<input type="number" id="mmin" step="0.001" min="0" max="1" value="${f ? f.min : ''}"></label>` +
+      `<div class="mb"><button id="mapply">Apply</button><button id="mclear">Clear</button></div>`;
+    const apply = () => { const v = parseFloat(m.querySelector('#mmin').value);
+                          if (isNaN(v)) delete filters[c]; else filters[c] = {min: v}; render(); };
+    m.querySelector('#mapply').onclick = apply;
+    m.querySelector('#mmin').onkeydown = e => { if (e.key === 'Enter') apply(); };
+    m.querySelector('#mclear').onclick = () => { delete filters[c]; render(); closeMenu(); };
+  } else {
+    const sel = filters[c] ? filters[c].set : null;
+    m.innerHTML = `<div class="mh">${esc(label(c))}</div><input type="search" id="msearch" placeholder="search values">` +
+      `<div class="mb"><button id="mall">All</button><button id="mnone">None</button></div><div class="ml">` +
+      values[c].map(([v, n]) => `<label><input type="checkbox" value="${esc(v)}" ${!sel || sel.has(v) ? 'checked' : ''}>` +
+        `${v === '' ? '<i>(empty)</i>' : esc(v)}<span class="n">${n}</span></label>`).join('') + '</div>';
+    const apply = () => {
+      const checked = [...m.querySelectorAll('.ml input')].filter(x => x.checked).map(x => x.value);
+      if (checked.length === values[c].length) delete filters[c]; else filters[c] = {set: new Set(checked)};
+      render();
+    };
+    m.querySelectorAll('.ml input').forEach(x => x.onchange = apply);
+    m.querySelector('#mall').onclick = () => { m.querySelectorAll('.ml input').forEach(x => x.checked = true); apply(); };
+    m.querySelector('#mnone').onclick = () => { m.querySelectorAll('.ml input').forEach(x => x.checked = false); apply(); };
+    m.querySelector('#msearch').oninput = e => {
+      const q = e.target.value.toLowerCase();
+      m.querySelectorAll('.ml label').forEach(l => { l.style.display = l.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+    };
+  }
+  m.hidden = false;
+  const s = m.querySelector('#msearch'); if (s) s.focus();
+}
+function closeMenu(){ const m = document.getElementById('menu'); m.hidden = true; m.dataset.c = ''; }
+
+document.getElementById('t').addEventListener('click', e => {
+  const g = e.target.closest('tr.g');
+  if (g){ open[g.dataset.key] = !open[g.dataset.key]; render(); return; }
+  const n = e.target.closest('.name');
+  if (n){ sortBy(n.dataset.c); return; }
+  const pb = e.target.closest('.pb');
+  if (pb){ togglePin(pb.dataset.c); return; }
+  const b = e.target.closest('.fb');
+  if (b) openMenu(b.dataset.c, b);
+});
+document.addEventListener('click', e => { if (!e.target.closest('#menu') && !e.target.closest('.fb')) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+addEventListener('resize', () => { closeMenu(); placePins(); updateStick(); });
+addEventListener('hashchange', () => { pins = []; sort = {c: null, dir: 1}; loadHash(); render(); });
+loadHash();
+render();
+</script>
+</body>
+</html>

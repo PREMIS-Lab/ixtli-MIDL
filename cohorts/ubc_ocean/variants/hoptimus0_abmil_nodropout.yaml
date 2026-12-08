@@ -1,0 +1,18 @@
+# ubc_ocean with hoptimus0 abmil nodropout: a variant of ../cohort.yaml for the runs of the paper
+# that use other features or another baseline recipe (see the README).
+name: ubc_ocean_hoptimus0
+classes: [HGSC, LGSC, EC, CC, MC]
+labels: ${IXTLI_DATA}/ubc_ocean/labels.csv
+splits: ../splits
+features:
+  path: ${IXTLI_DATA}/ubc_ocean/features_hoptimus0/{slide_id}.h5
+  dim: 1536
+slides:
+  thumbnail: ${IXTLI_DATA}/ubc_ocean/train_thumbnails/{slide_id}_thumbnail.png
+  image: ${IXTLI_DATA}/ubc_ocean/train_images/{slide_id}.png
+baseline:
+  bag_weight: 1.0          # no instance loss: ABMIL with gated attention
+  dropout: 0.0             # no dropout: the head of ixtli
+  lr: 2.0e-4
+  inst_loss: svm
+  subtyping: true

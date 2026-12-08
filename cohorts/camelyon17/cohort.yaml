@@ -1,0 +1,33 @@
+# CAMELYON17 sentinel lymph nodes of breast cancer: no metastasis (0) against metastasis (1).
+#
+# The 500 training slides of the CAMELYON17 challenge (100 patients, five nodes each, 20
+# patients from each of five Dutch centers), the ones with public slide-level labels.
+# labels.csv is written from the challenge's stages.csv (CC0): label is 1 for isolated
+# tumour cells, micro- and macro-metastases and 0 for negative slides; the columns stage and
+# center keep the slide's category and its center. splits/ holds ten folds grouped by
+# patient and stratified by label (scripts/make_splits.py). Features are CONCH v1.5 at 20x on
+# 256 px tiles without overlap (scripts/extract_features.sh). Slides are the challenge's
+# TIFF files, named by slide id.
+name: camelyon17
+classes: [negative, metastasis]
+labels: labels.csv
+splits: splits
+folds: 10
+features:
+  path: ${IXTLI_DATA}/camelyon17/features_conch_v15/{slide_id}.h5
+  key: features
+  dim: 768
+slides:
+  wsi: ${IXTLI_DATA}/camelyon17/slides/{slide_id}.tif
+baseline:                 # CLAM-SB recipe
+  lr: 1.0e-4
+  inst_loss: ce
+  subtyping: false
+competitors:              # inputs of the competitor methods (README, "Competitors")
+  features_10x: ${IXTLI_DATA}/camelyon17/features_conch_v15_10x/{slide_id}.h5
+  features_5x: ${IXTLI_DATA}/camelyon17/features_conch_v15_5x/{slide_id}.h5
+  images_1.25x: ${IXTLI_DATA}/camelyon17/images_1.25x/{slide_id}.h5
+  tiles_20x: ${IXTLI_DATA}/camelyon17/tiles_20x_224_jpeg/{slide_id}.h5
+  features_ctranspath: ${IXTLI_DATA}/camelyon17/features_ctranspath_20x/{slide_id}.h5
+  hdmil:
+    mask_ratio: 0.6         # HDMIL's target keep rate for CAMELYON16

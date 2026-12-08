@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/data-dark.jpg">
-  <img src="assets/data-light.jpg" width="100%" alt="Ixtli documentation. Cohorts and inputs: where each public cohort comes from and how to prepare it.">
+  <img src="assets/data-light.jpg" width="100%" alt="PREMIS lab. Cohorts and inputs.">
 </picture>
 
 Each cohort has a directory under `cohorts/` with a `cohort.yaml`. A cohort needs:

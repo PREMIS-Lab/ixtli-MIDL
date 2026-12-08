@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.jpg">
-  <img src="docs/assets/banner-light.jpg" width="100%" alt="PREMIS lab. Ixtli: thumbnail-guided tile selection for efficient whole-slide image classification. Experiments of the MIDL 2027 paper.">
+  <img src="docs/assets/banner-light.jpg" width="100%" alt="PREMIS lab. Ixtli: thumbnail-guided tile selection for efficient whole-slide image classification.">
 </picture>
 
 Code to reproduce the experiments of

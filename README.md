@@ -1,4 +1,7 @@
-# Ixtli: experiments of the MIDL 2027 paper
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.jpg">
+  <img src="docs/assets/banner-light.jpg" width="100%" alt="PREMIS lab. Ixtli: thumbnail-guided tile selection for efficient whole-slide image classification. Experiments of the MIDL 2027 paper.">
+</picture>
 
 Code to reproduce the experiments of
 
@@ -240,3 +243,11 @@ Apache 2.0 (`LICENSE`). The vendored smooth top-k SVM is under the MIT license
 (`src/ixtli_experiments/vendored/smooth_topk/LICENSE`). The data sets keep their own terms:
 TCGA under the GDC open-access policy, CAMELYON17 under CC0, UBC-OCEAN under the competition's
 rules.
+
+## Lab
+
+Ixtli is developed at the PREMIS lab (Precision Medicine with Intelligent Systems) of the
+Athinoula A. Martinos Center for Biomedical Imaging, Massachusetts General Hospital and Harvard
+Medical School.
+
+<img src="docs/assets/affiliations.png" width="100%" alt="PREMIS lab, Massachusetts General Hospital, Harvard Medical School and the Athinoula A. Martinos Center for Biomedical Imaging">

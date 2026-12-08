@@ -1,4 +1,7 @@
-# Cohorts and inputs
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/data-dark.jpg">
+  <img src="assets/data-light.jpg" width="100%" alt="Ixtli documentation. Cohorts and inputs: where each public cohort comes from and how to prepare it.">
+</picture>
 
 Each cohort has a directory under `cohorts/` with a `cohort.yaml`. A cohort needs:
 
@@ -136,3 +139,7 @@ contiguous float16 datasets, which read about five times faster.
 The paper also reports two private cohorts, an external estrogen-receptor cohort and a
 pancreatic adenocarcinoma subtype cohort. Their slides, labels and folds are not distributed,
 and the figure and table scripts of this repository draw the public cohorts only.
+
+<br>
+
+<img src="assets/affiliations.png" width="100%" alt="PREMIS lab, Massachusetts General Hospital, Harvard Medical School and the Athinoula A. Martinos Center for Biomedical Imaging">

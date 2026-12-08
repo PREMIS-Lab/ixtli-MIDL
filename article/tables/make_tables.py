@@ -479,7 +479,8 @@ def ablation_star_table():
         entries = [value(c, run, strategy, k) for c in COHORTS for k in (D, 4)]
         rows.append((label, entries))
     header = group_header([(name, [str(D), '4']) for name in style.COHORTS.values()], first='Variant', width=2)
-    tabular('ablation_star', 'l' + 'cc' * 5, header, render(rows, 10, best=range(10), std=False))
+    n = 2 * len(COHORTS)
+    tabular('ablation_star', 'l' + 'cc' * len(COHORTS), header, render(rows, n, best=range(n), std=False))
 
 
 # The component ablation at the recipe's temperature, T = 0.5, on TCGA-BRCA ER: each variant removes
@@ -723,7 +724,7 @@ def symmetric_table():
 
 
 def encoders_table():
-    """The full bag, ixtli and random tiles with the three tile encoders on the five cohorts, one
+    """The full bag, ixtli and random tiles with the three tile encoders on every cohort, one
     block per cohort and one row per encoder."""
     spec = [('Full bag (ABMIL)', FULL, 'random', 0),
             (f'ixtli, $k = {D}$', IXTLI, 'selector_sample', D),
@@ -818,7 +819,8 @@ def calibration_table():
         rows.append((label, entries, reference))
     header = group_header([(name, ['ECE', 'Brier']) for name in style.COHORTS.values()], first='Method', width=2)
     # The Brier score is the measure compared; the binned ECE describes and is not ranked.
-    tabular('calibration', 'l' + 'cc' * 5, header, render(rows, 10, best=range(1, 10, 2), lower=True))
+    n = 2 * len(COHORTS)
+    tabular('calibration', 'l' + 'cc' * len(COHORTS), header, render(rows, n, best=range(1, n, 2), lower=True))
 
 
 def interval(row, key, digits=2, ci=('ci_low', 'ci_high')):
@@ -957,7 +959,8 @@ def balacc_mcc_table():
             entries += ([float(row.balanced_accuracy.iloc[0]), float(row.mcc.iloc[0])] if len(row) else [None, None])
         rows.append((label, entries, reference))
     header = group_header([(name, ['Bal. acc.', 'MCC']) for name in style.COHORTS.values()], first='Method', width=2)
-    tabular('balacc_mcc', 'l' + 'cc' * 5, header, render(rows, 10, best=range(10)))
+    n = 2 * len(COHORTS)
+    tabular('balacc_mcc', 'l' + 'cc' * len(COHORTS), header, render(rows, n, best=range(n)))
 
 
 def smallest_k_table():
@@ -975,7 +978,7 @@ def smallest_k_table():
         lines.append(' & '.join(cells) + ' \\\\')
     header = group_header([(name, ['95\\,\\%', '99\\,\\%']) for name in style.COHORTS.values()],
                           first='Selection', width=2)
-    tabular('smallest_k', 'l' + 'cc' * 5, header, lines)
+    tabular('smallest_k', 'l' + 'cc' * len(COHORTS), header, lines)
 
 
 def gpu_hours_table():

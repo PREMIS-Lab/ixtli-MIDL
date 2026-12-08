@@ -2,7 +2,7 @@
 
 Three figures of the supplement, one panel per cohort; ``pareto.pdf`` of the main text, with a curve
 for every method that has a tile budget, is drawn by ``make_pareto_curves.py``.
-``pareto_flops.pdf`` (UBC-OCEAN, TCGA-RCC and CAMELYON17, 2 x 2) places each method by its
+``pareto_flops.pdf`` (UBC-OCEAN and TCGA-RCC, the cohorts not in ``pareto.pdf``) places each method by its
 compute per slide in TFLOPs, from ``<root>/cost/<style.FLOPS>.csv`` (``gflops_mean`` / 1000,
 written by ``scripts/cost_flops.py``), on a log axis, with the Pareto front, the points that no
 other point beats in both lower compute and higher AUROC, and the region it dominates (costlier
@@ -356,9 +356,10 @@ def tradeoff_figure(data):
 
 
 def tradeoff_grid(data, cohorts):
-    """The accuracy-compute plot of four cohorts on a 2 x 2 grid, with one legend below."""
+    """The accuracy-compute plot of the cohorts, two panels a row, with one legend below."""
     from matplotlib.patches import Patch
-    fig, grid = plt.subplots(2, 2, figsize=(style.DOUBLE * 0.8, 4.4))
+    rows = (len(cohorts) + 1) // 2
+    fig, grid = plt.subplots(rows, 2, figsize=(style.DOUBLE * 0.8, 2.2 * rows), squeeze=False)
     axes = grid.ravel()
     for ax in axes[len(cohorts):]:
         ax.set_visible(False)
@@ -368,8 +369,9 @@ def tradeoff_grid(data, cohorts):
     for ax in grid[:, 0]:
         ax.set_ylabel('Test AUROC')
     handles = tradeoff_handles(drawn) + [Patch(color=DOMINATED, label='dominated by the Pareto front')]
-    fig.subplots_adjust(left=0.09, right=0.99, top=0.95, bottom=0.22, wspace=0.22, hspace=0.5)
-    style.legend_under(fig, [ax for ax in axes[2:] if ax.get_visible()], handles, ncol=4, columnspacing=1.4, handletextpad=0.4, handlelength=1.6)
+    fig.subplots_adjust(left=0.09, right=0.99, top=0.95 if rows > 1 else 0.9, bottom=0.22 if rows > 1 else 0.4,
+                        wspace=0.22, hspace=0.5)
+    style.legend_under(fig, [ax for ax in grid[-1] if ax.get_visible()], handles, ncol=4, columnspacing=1.4, handletextpad=0.4, handlelength=1.6)
     return fig
 
 

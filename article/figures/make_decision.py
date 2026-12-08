@@ -164,7 +164,7 @@ def main():
     style.setup()
     data = {cohort: curves_of(cohort) for cohort in COHORTS}
     fig = plt.figure(figsize=(5.0, 3.55 * len(COHORTS)))
-    for sub, cohort in zip(fig.subfigures(len(COHORTS), 1), COHORTS):
+    for sub, cohort in zip(fig.subfigures(len(COHORTS), 1, squeeze=False)[:, 0], COHORTS):
         block(sub, cohort, data[cohort], legend=cohort == COHORTS[0])
     style.save(fig, 'decision')
     for cohort, d in data.items():

@@ -16,9 +16,9 @@ This repository holds everything else the paper needs, built on that library: th
 their folds, the full-bag baselines, the competitor methods, the evaluation over tile budgets,
 the statistics, the cost measurements and the scripts that write the figures and tables.
 
-**Try it in your browser:** [premis-lab.github.io/ixtli-demo/try](https://premis-lab.github.io/ixtli-demo/try/)
-runs Ixtli on twelve public test slides with no install (models and data:
-[premis-lab/ixtli-demo](https://huggingface.co/datasets/premis-lab/ixtli-demo) on Hugging Face).
+**Try it:** [huggingface.co/spaces/dpulido/ixtli](https://huggingface.co/spaces/dpulido/ixtli) runs Ixtli
+(selector, H-optimus-0 and classifier) on twelve public test slides or on an uploaded slide (slides and
+models: [premis-lab/ixtli-space](https://huggingface.co/datasets/premis-lab/ixtli-space)).
 
 The paper reports four public cohorts, which this repository reproduces, and two private
 cohorts, whose data are not distributed and which are left out of the code here.
